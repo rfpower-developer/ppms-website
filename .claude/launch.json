@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "ppms-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "-p", "3210"], "port": 3210 },
+    { "name": "ppms-static", "runtimeExecutable": "npx", "runtimeArgs": ["serve", "out", "-l", "3211"], "port": 3211 }
+  ]
+}

@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
+// Static export: `npm run build` writes a fully static site to ./out
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
   turbopack: {
     rules: {
       "*.css": {
