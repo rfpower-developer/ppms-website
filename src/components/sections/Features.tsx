@@ -1,16 +1,55 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { features } from "@/content/site";
 import { type ScreenKind } from "../AppScreen";
 import { ScaledScreen } from "../ScaledScreen";
 import { Picture } from "../Picture";
 
-/** Feature grid as accessible tabs: choosing a feature shows its screen on the laptop. */
+/**
+ * Features as a scroll-driven sequence: the laptop stays pinned while the list scrolls past it, and the
+ * feature crossing the reading line becomes active. Items are still keyboard- and click-selectable tabs.
+ */
 export function Features() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const item = features.items[active];
+  const list = useRef<HTMLDivElement>(null);
+
+  // Scroll-driven selection: the item whose centre is nearest the reading line wins.
+  useEffect(() => {
+    let raf = 0;
+    const pick = () => {
+      raf = 0;
+      const el = list.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      // Desktop: middle of the screen. Mobile: below the pinned laptop.
+      const line = innerWidth >= 1024 ? innerHeight * 0.5 : innerHeight * 0.68;
+      let best = 0, dist = Infinity;
+      tabs.current.forEach((t, i) => {
+        if (!t) return;
+        const b = t.getBoundingClientRect();
+        const d = Math.abs(b.top + b.height / 2 - line);
+        if (d < dist) {
+          dist = d;
+          best = i;
+        }
+      });
+      setActive((cur) => (cur === best ? cur : best));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(pick);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
 
   const onKey = (e: React.KeyboardEvent, i: number) => {
     const n = features.items.length;
@@ -34,8 +73,8 @@ export function Features() {
           <p className="type-lead mt-5 text-[var(--text-muted)]">{features.lead}</p>
         </div>
 
-        <div className="mt-14 grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
-          <div role="tablist" aria-label="PPMS features" aria-orientation="vertical" className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+        <div className="mt-10 grid items-start gap-2 lg:mt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+          <div ref={list} role="tablist" aria-label="PPMS features" aria-orientation="vertical" className="flex flex-col pb-[30svh] lg:pb-[24svh] lg:pt-[8svh]">
             {features.items.map((f, i) => {
               const on = i === active;
               return (
@@ -51,20 +90,25 @@ export function Features() {
                   tabIndex={on ? 0 : -1}
                   onClick={() => setActive(i)}
                   onKeyDown={(e) => onKey(e, i)}
-                  className={`rounded-[var(--radius-md)] border px-4 py-3 text-left transition-[background-color,border-color,box-shadow] duration-[var(--dur-fast)] ${
+                  className={`my-[9svh] rounded-[var(--radius-md)] border px-5 py-4 text-left transition-[background-color,border-color,box-shadow,opacity] duration-[var(--dur-standard)] lg:my-[11svh] ${
                     on
-                      ? "border-[var(--accent)] bg-[var(--surface-raised)] shadow-[var(--shadow-sm)]"
-                      : "border-transparent hover:border-[var(--line)] hover:bg-[var(--surface-raised)]/60"
+                      ? "border-[var(--accent)] bg-[var(--surface-raised)] opacity-100 shadow-[var(--shadow-sm)]"
+                      : "border-transparent opacity-55 hover:border-[var(--line)] hover:bg-[var(--surface-raised)]/60 hover:opacity-100"
                   }`}
                 >
-                  <span className={`block font-semibold ${on ? "text-[var(--accent-text)]" : ""}`}>{f.title}</span>
-                  <span className="block text-sm text-[var(--text-muted)]">{f.body}</span>
+                  <span className={`block text-lg font-semibold ${on ? "text-[var(--accent-text)]" : ""}`}>{f.title}</span>
+                  <span className="mt-0.5 block text-[0.95rem] text-[var(--text-muted)]">{f.body}</span>
                 </button>
               );
             })}
           </div>
 
-          <div id="feat-panel" role="tabpanel" aria-labelledby={`feat-tab-${active}`} className="lg:sticky lg:top-24">
+          <div
+            id="feat-panel"
+            role="tabpanel"
+            aria-labelledby={`feat-tab-${active}`}
+            className="sticky top-16 z-10 order-first -mx-[var(--page-gutter)] bg-[var(--surface)] px-[var(--page-gutter)] pb-3 pt-3 lg:order-none lg:top-[max(6rem,calc(50svh-14rem))] lg:mx-0 lg:bg-transparent lg:p-0"
+          >
             {/* Photoreal laptop (ChatGPT) with the HTML screen composited into its display */}
             {/* The device photo is cropped in around its screen so the interface is large enough to read. */}
             <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-xl)] shadow-[var(--shadow-lg)]">
@@ -77,7 +121,15 @@ export function Features() {
               </div>
               </div>
             </div>
-            <p className="mt-4 text-sm text-[var(--text-muted)]">Interface shown with sample data.</p>
+            <p className="mt-3 flex items-center justify-between gap-4 text-sm text-[var(--text-muted)]">
+              <span>
+                <span className="font-semibold text-[var(--text)]">{item.title}</span>
+                <span className="sr-only"> selected.</span>
+              </span>
+              <span className="tabular-nums">
+                {active + 1} of {features.items.length}
+              </span>
+            </p>
           </div>
         </div>
       </div>
