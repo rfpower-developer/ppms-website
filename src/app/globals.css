@@ -36,7 +36,7 @@
   --radius-xl: 28px;
 
   --page-gutter: clamp(1.25rem, 4vw, 5rem);
-  --section-gap: clamp(5rem, 10vw, 10rem);
+  --section-gap: clamp(3.5rem, 7vw, 7rem);
   --content-max: 1280px;
 
   --dur-fast: 180ms;

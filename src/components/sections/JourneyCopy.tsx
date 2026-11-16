@@ -45,7 +45,7 @@ export function JourneyCopy({ lab = false }: { lab?: boolean }) {
       </div>
 
       {/* Step 1: the blur (problem) */}
-      <div data-step="1" id={problem.id} className="flex min-h-[110svh] items-center justify-end px-[var(--page-gutter)] py-24 max-md:items-end">
+      <div data-step="1" id={problem.id} className="flex min-h-[80svh] items-center justify-end px-[var(--page-gutter)] py-16 max-md:items-end">
         <article className={panel}>
           <p className="type-label text-[var(--accent-text)]">{problem.kicker}</p>
           <h2 className="type-h2 mt-3">{problem.title}</h2>
@@ -67,12 +67,11 @@ export function JourneyCopy({ lab = false }: { lab?: boolean }) {
           key={c.id}
           data-step={i + 2}
           id={c.id}
-          className={`flex px-[var(--page-gutter)] py-24 max-md:items-end ${c.id === "lens" ? "min-h-[150svh] items-start pt-[30svh]" : "min-h-[115svh] items-center"}`}
+          className={`flex px-[var(--page-gutter)] py-16 max-md:items-end ${c.id === "lens" ? "min-h-[115svh] items-start pt-[22svh]" : "min-h-[85svh] items-center"}`}
         >
           <article className={panel} aria-labelledby={`${c.id}-title`}>
             <p className="type-label text-[var(--accent-text)]">{c.kicker}</p>
             <h2 id={`${c.id}-title`} className="mt-3 font-[family-name:var(--font-sora)] text-[clamp(1.75rem,2.5vw,2.375rem)] font-semibold leading-[1.12] tracking-[-0.035em]">{c.title}</h2>
-            <p className="mt-3 text-[var(--text-muted)]">{c.lead}</p>
             <p className="mt-4 border-l border-white/25 pl-3 text-sm text-[var(--text-muted)]">{c.anatomy}</p>
             <h3 className="mt-5 text-lg font-semibold">{c.module}</h3>
             <ul className="mt-2 space-y-1.5">
@@ -83,10 +82,11 @@ export function JourneyCopy({ lab = false }: { lab?: boolean }) {
                 </li>
               ))}
             </ul>
-            {c.screen && (
+            {/* The app screen appears only at the lens, where it snaps into focus; the features section shows the rest. */}
+            {c.screen && c.id === "lens" && (
               <AppScreen
                 kind={c.screen as ScreenKind}
-                className={`mt-5 shadow-[0_20px_50px_rgba(0,0,0,.35)] ring-1 ring-white/10 max-md:hidden ${c.id === "lens" ? "focus-snap" : ""}`}
+                className="focus-snap mt-5 shadow-[0_20px_50px_rgba(0,0,0,.35)] ring-1 ring-white/10 max-md:hidden"
               />
             )}
           </article>

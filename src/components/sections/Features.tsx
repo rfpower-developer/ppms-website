@@ -26,7 +26,7 @@ export function Features() {
       const r = el.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) return;
       // Desktop: middle of the screen. Mobile: below the pinned laptop.
-      const line = innerWidth >= 1024 ? innerHeight * 0.5 : innerHeight * 0.68;
+      const line = innerWidth >= 1024 ? innerHeight * 0.6 : innerHeight * 0.78;
       let best = 0, dist = Infinity;
       tabs.current.forEach((t, i) => {
         if (!t) return;
@@ -74,7 +74,7 @@ export function Features() {
         </div>
 
         <div className="mt-10 grid items-start gap-2 lg:mt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
-          <div ref={list} role="tablist" aria-label="PPMS features" aria-orientation="vertical" className="flex flex-col pb-[30svh] lg:pb-[24svh] lg:pt-[8svh]">
+          <div ref={list} role="tablist" aria-label="PPMS features" aria-orientation="vertical" className="flex flex-col pb-[12svh] lg:pb-[10svh]">
             {features.items.map((f, i) => {
               const on = i === active;
               return (
@@ -90,7 +90,7 @@ export function Features() {
                   tabIndex={on ? 0 : -1}
                   onClick={() => setActive(i)}
                   onKeyDown={(e) => onKey(e, i)}
-                  className={`my-[9svh] rounded-[var(--radius-md)] border px-5 py-4 text-left transition-[background-color,border-color,box-shadow,opacity] duration-[var(--dur-standard)] lg:my-[11svh] ${
+                  className={`my-1 rounded-[var(--radius-md)] border px-5 py-4 text-left transition-[background-color,border-color,box-shadow,opacity] duration-[var(--dur-standard)] lg:my-2 ${
                     on
                       ? "border-[var(--accent)] bg-[var(--surface-raised)] opacity-100 shadow-[var(--shadow-sm)]"
                       : "border-transparent opacity-55 hover:border-[var(--line)] hover:bg-[var(--surface-raised)]/60 hover:opacity-100"

@@ -1,4 +1,4 @@
-import { doctor, clarity, security, faq, footer, site } from "@/content/site";
+import { doctor, clarity, security, footer, site } from "@/content/site";
 
 /** Content still in [brackets] is a placeholder and isn't rendered. */
 const isPlaceholder = (v: string) => v.trim().startsWith("[");
@@ -9,7 +9,7 @@ export function DoctorSection() {
       {/* Soft daylight falling across the section */}
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[42rem] w-[42rem] rounded-full" style={{ background: "radial-gradient(closest-side, rgba(255,241,206,.9), rgba(255,241,206,0))" }} />
       <div className="relative mx-auto grid max-w-[var(--content-max)] items-center gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-20">
-        <figure className="reveal relative mx-auto w-full max-w-[26rem]">
+        <figure className="reveal relative mx-auto w-full max-w-[15rem] md:max-w-[26rem]">
           <div aria-hidden="true" className="absolute -inset-6 rounded-[36px] opacity-80 blur-2xl" style={{ background: "radial-gradient(60% 60% at 50% 40%, rgba(248,220,163,.75), rgba(184,141,88,.15) 70%, transparent)" }} />
           <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-xl)] border border-white/80 shadow-[var(--shadow-lg)] ring-1 ring-[var(--accent)]/30">
             {/* Doctor photo: public/assets/doctor.jpg (4:5). Source: design/source-images/doctor-original.jpg */}
@@ -47,13 +47,6 @@ export function DoctorSection() {
               <p key={p}>{p}</p>
             ))}
           </div>
-          <ul className="mt-8 grid max-w-[38rem] gap-3 sm:grid-cols-3">
-            {clarity.points.map((p) => (
-              <li key={p} className="rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--surface)] px-4 py-3 text-sm font-medium">
-                {p}
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>
@@ -77,32 +70,6 @@ export function SecuritySection() {
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-export function FaqSection() {
-  return (
-    <section id="faq" aria-labelledby="faq-title" className="bg-[var(--bg)] px-[var(--page-gutter)] py-[var(--section-gap)]">
-      <div className="mx-auto grid max-w-[var(--content-max)] gap-10 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-        <h2 id="faq-title" className="type-h2 reveal max-w-[12ch]">{faq.title}</h2>
-        <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
-          {faq.items.map((f) => (
-            <details key={f.q} className="faq group">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[1.05rem] font-semibold">
-                {f.q}
-                <span aria-hidden="true" className="relative block h-4 w-4 shrink-0">
-                  <span className="absolute left-0 top-1/2 h-[1.5px] w-4 -translate-y-1/2 bg-[var(--accent-text)]" />
-                  <span className="absolute left-1/2 top-0 h-4 w-[1.5px] -translate-x-1/2 bg-[var(--accent-text)] transition-transform duration-[var(--dur-standard)] group-open:scale-y-0" />
-                </span>
-              </summary>
-              <div className="faq-body">
-                <p className="max-w-[60ch] pb-6 text-[var(--text-muted)]">{f.a}</p>
-              </div>
-            </details>
-          ))}
-        </div>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 import { Header } from "@/components/Header";
 import { Journey } from "@/components/eye/Journey";
 import { JourneyCopy } from "@/components/sections/JourneyCopy";
-import { DoctorSection, SecuritySection, FaqSection, Footer } from "@/components/sections/Daylight";
+import { DoctorSection, SecuritySection, Footer } from "@/components/sections/Daylight";
 import { Features } from "@/components/sections/Features";
 import { DemoCta } from "@/components/sections/DemoCta";
 import { Reveal } from "@/components/Reveal";
@@ -20,7 +20,6 @@ export default function Home() {
         <DoctorSection />
         <Features />
         <SecuritySection />
-        <FaqSection />
         <DemoCta />
       </main>
       <Footer />

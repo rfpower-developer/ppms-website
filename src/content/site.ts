@@ -217,12 +217,10 @@ export const features = {
   items: [
     { title: "Registration", body: "Patient profiles, visits and referral sources.", screen: "registration" },
     { title: "Appointments and OPD", body: "Scheduling, queue status and patient flow.", screen: "queue" },
-    { title: "Ophthalmic EMR", body: "VA, refraction, IOP, slit-lamp and fundus, for each eye.", screen: "emr" },
-    { title: "Surgery and IOL", body: "Procedure notes, IOL model, power and placement.", screen: "emr" },
+    { title: "Ophthalmic EMR, surgery and IOL", body: "VA, refraction, IOP, slit-lamp and fundus for each eye, plus surgery and IOL records.", screen: "emr" },
     { title: "Investigations and imaging", body: "OCT, fundus photos, fields and biometry with the visit.", screen: "investigations" },
     { title: "Billing, pharmacy and optical", body: "Bills, dispensing and spectacle orders from one record.", screen: "billing" },
-    { title: "Reports and reminders", body: "Clean printouts and follow-up reminders.", screen: "investigations" },
-    { title: "Analytics", body: "OPD volume, surgeries and collections over time.", screen: "analytics" },
+    { title: "Analytics and reminders", body: "OPD volume, surgeries and collections, with follow-up reminders.", screen: "analytics" },
     { title: "Every location, one record", body: "One account across the hospitals and clinics where you consult.", screen: "registration" },
     // TODO: confirm which AI copilots are live before launch (pitch deck lists 10).
     { title: "AI assistance", body: "Patient summaries, voice notes and prescription checks. You review and sign.", screen: "emr" },
