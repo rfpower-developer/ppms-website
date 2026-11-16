@@ -52,7 +52,7 @@ export function DemoCta() {
     ) : null;
 
   return (
-    <section aria-label="Questions and demo request" className="relative bg-[var(--bg)] px-[var(--page-gutter)] py-[var(--section-gap)] lg:flex lg:min-h-[calc(100svh-4rem)] lg:items-center lg:py-12">
+    <section aria-label="Questions and demo request" className="relative bg-[var(--bg)] px-[var(--page-gutter)] py-[var(--section-gap)] lg:flex lg:min-h-[calc(100svh-4rem)] lg:items-center lg:py-8">
       <div className="mx-auto grid w-full max-w-[var(--content-max)] gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
         {/* Questions */}
         <div id="faq" className="scroll-mt-24">
@@ -62,7 +62,7 @@ export function DemoCta() {
           <div className="mt-5 divide-y divide-[var(--line)] border-y border-[var(--line)]">
             {faq.items.map((f) => (
               <details key={f.q} className="faq group">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-3.5 font-semibold">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-3 font-semibold">
                   {f.q}
                   <span aria-hidden="true" className="relative block h-3.5 w-3.5 shrink-0">
                     <span className="absolute left-0 top-1/2 h-[1.5px] w-3.5 -translate-y-1/2 bg-[var(--accent-text)]" />
@@ -78,7 +78,7 @@ export function DemoCta() {
         </div>
 
         {/* Demo request and contact */}
-        <div id="demo" className="card scroll-mt-24 p-6 md:p-8">
+        <div id="demo" className="card scroll-mt-24 p-6 md:p-7">
           <h2 id="demo-title" className="font-[family-name:var(--font-sora)] text-[clamp(1.6rem,2.4vw,2.25rem)] font-semibold leading-tight tracking-[-0.03em]">
             {cta.title}
           </h2>
@@ -86,8 +86,8 @@ export function DemoCta() {
           {state === "sent" ? (
             <p role="status" className="type-lead mt-6">{cta.form.sent}</p>
           ) : (
-            <form noValidate onSubmit={onSubmit} className="mt-5 grid gap-3.5" aria-describedby={state === "error" ? "form-error" : undefined}>
-              <div className="grid gap-3.5 sm:grid-cols-2">
+            <form noValidate onSubmit={onSubmit} className="mt-4 grid gap-3" aria-describedby={state === "error" ? "form-error" : undefined}>
+              <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <label htmlFor="name" className="text-sm font-semibold">{cta.form.name}</label>
                   <input id="name" name="name" autoComplete="name" className={field} aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-err" : undefined} />
@@ -97,6 +97,23 @@ export function DemoCta() {
                   <label htmlFor="clinic" className="text-sm font-semibold">{cta.form.clinic}</label>
                   <input id="clinic" name="clinic" autoComplete="organization" className={field} aria-invalid={!!errors.clinic} aria-describedby={errors.clinic ? "clinic-err" : undefined} />
                   {err("clinic")}
+                </div>
+                <div>
+                  <label htmlFor="city" className="text-sm font-semibold">{cta.form.city}</label>
+                  <input id="city" name="city" autoComplete="address-level2" className={field} />
+                </div>
+                <div>
+                  <label htmlFor="doctors" className="text-sm font-semibold">{cta.form.doctors}</label>
+                  <select id="doctors" name="doctors" className={field} defaultValue="">
+                    <option value="" disabled>
+                      Select
+                    </option>
+                    {cta.form.doctorsOptions.map((o) => (
+                      <option key={o} value={o}>
+                        {o}
+                      </option>
+                    ))}
+                  </select>
                 </div>
                 <div>
                   <label htmlFor="phone" className="text-sm font-semibold">{cta.form.phone}</label>

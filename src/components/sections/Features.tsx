@@ -90,10 +90,10 @@ export function Features() {
                   tabIndex={on ? 0 : -1}
                   onClick={() => setActive(i)}
                   onKeyDown={(e) => onKey(e, i)}
-                  className={`my-1 rounded-[var(--radius-md)] border px-5 py-4 text-left transition-[background-color,border-color,box-shadow,opacity] duration-[var(--dur-standard)] lg:my-2 ${
+                  className={`my-1 rounded-[var(--radius-md)] border px-5 py-4 text-left transition-[background-color,border-color,box-shadow,color] duration-[var(--dur-standard)] lg:my-2 ${
                     on
-                      ? "border-[var(--accent)] bg-[var(--surface-raised)] opacity-100 shadow-[var(--shadow-sm)]"
-                      : "border-transparent opacity-55 hover:border-[var(--line)] hover:bg-[var(--surface-raised)]/60 hover:opacity-100"
+                      ? "border-[var(--accent)] bg-[var(--surface-raised)] shadow-[var(--shadow-sm)]"
+                      : "border-transparent text-[var(--text-muted)] hover:border-[var(--line)] hover:bg-[var(--surface-raised)]/60 hover:text-[var(--text)]"
                   }`}
                 >
                   <span className={`block text-lg font-semibold ${on ? "text-[var(--accent-text)]" : ""}`}>{f.title}</span>
@@ -123,7 +123,7 @@ export function Features() {
             </div>
             <p className="mt-3 flex items-center justify-between gap-4 text-sm text-[var(--text-muted)]">
               <span>
-                <span className="font-semibold text-[var(--text)]">{item.title}</span>
+                <span className="font-semibold text-[var(--text)]">{item.caption}</span>
                 <span className="sr-only"> selected.</span>
               </span>
               <span className="tabular-nums">

@@ -280,12 +280,12 @@ const map: Record<ScreenKind, () => React.ReactNode> = {
 };
 
 export const screenLabels: Record<ScreenKind, string> = {
-  registration: "PPMS new encounter screen with ophthalmic chief complaints, sample data",
-  queue: "PPMS OPD queue with today's appointment counts, sample data",
-  emr: "PPMS ophthalmic examination record with sample data",
-  billing: "PPMS visit bill flowing to pharmacy and optical, with sample data",
-  investigations: "PPMS investigations and visit history with sample data",
-  analytics: "PPMS practice overview chart with sample data",
+  registration: "PPMS patient dashboard screen shown on a laptop",
+  queue: "PPMS live queue screen shown on a laptop",
+  emr: "PPMS eye examination screen shown on a laptop",
+  billing: "PPMS billing screen shown on a laptop",
+  investigations: "PPMS investigations and history screen shown on a laptop",
+  analytics: "PPMS practice analytics screen shown on a laptop",
 };
 
 export function AppScreen({ kind, className = "", style }: { kind: ScreenKind; className?: string; style?: CSSProperties }) {

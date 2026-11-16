@@ -17,7 +17,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ANTERIOR, SECTION, anteriorBeam, sectionBeam, beamPath, camAt, ramp, band, lerp, clamp01, type SceneDef } from "./scenes";
 import { STEP_STRUCTURES, NERVE_PATHS } from "./anatomy";
-import { eyeLabels, problem } from "@/content/site";
+import { eyeLabels, problem, microcopy } from "@/content/site";
 import { Picture } from "../Picture";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -78,6 +78,7 @@ export function Journey({ children }: { children: React.ReactNode }) {
     return () => window.clearTimeout(t);
   }, [armed]);
   const daylight = useRef<HTMLDivElement>(null);
+  const chapterNav = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
     const el = root.current!;
@@ -283,6 +284,14 @@ export function Journey({ children }: { children: React.ReactNode }) {
       // ---- Return to daylight at the end of the journey ----
       if (daylight.current) daylight.current.style.opacity = (reduce ? (s >= 7.9 ? 1 : 0) : ramp(s, 7.38, 7.64)).toFixed(3); // done before the sticky stage releases (~s 7.65)
 
+      // ---- Chapter progress labels: Cornea … Optic nerve (steps 2–7), then Clarity ----
+      if (chapterNav.current) {
+        const idx = s >= 7.6 ? 6 : s >= 2 ? Math.min(5, Math.floor(s) - 2) : -1;
+        const items = chapterNav.current.children;
+        for (let i = 0; i < items.length; i++) (items[i] as HTMLElement).dataset.active = i === idx ? "1" : i < idx ? "past" : "0";
+        chapterNav.current.style.opacity = (reduce ? (s >= 1.6 ? 1 : 0) : ramp(s, 1.75, 2.1) * (1 - ramp(s, 7.6, 7.9))).toFixed(3);
+      }
+
       if (progressBar.current) progressBar.current.style.transform = `scaleX(${(s / STEP_COUNT).toFixed(4)})`;
     };
 
@@ -482,7 +491,16 @@ export function Journey({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <section ref={root} id="journey" aria-label="How PPMS works, told through the eye" className="relative" data-theme="optical">
+    <section
+      ref={root}
+      id="journey"
+      aria-label="How PPMS works, told through the eye"
+      className="relative"
+      data-theme="optical"
+      // The sticky stage uses a -100svh bottom margin, so without clipping it would hang over the next section.
+      // clip-path contains it without creating a scroll container (which would break position: sticky).
+      style={{ clipPath: "inset(0)" }}
+    >
       {/* ---------------- Sticky stage ---------------- */}
       <div
         ref={stage}
@@ -548,11 +566,24 @@ export function Journey({ children }: { children: React.ReactNode }) {
         {/* Daylight wash: the optical chamber opens back into the clinic */}
         <div ref={daylight} className="absolute inset-0 z-20" style={{ opacity: 0, background: "radial-gradient(ellipse at 70% 30%, #fff1ce 0%, #e7e9e6 55%)" }} />
 
+        {/* Chapter progress labels */}
+        <ol ref={chapterNav} className="chapter-nav absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-white/10 bg-[rgba(16,28,42,.55)] px-2 py-1.5 text-xs backdrop-blur-md md:flex" style={{ opacity: 0 }}>
+          {microcopy.chapterLabels.map((l) => (
+            <li key={l} data-active="0" className="rounded-full px-2.5 py-1 text-[#a9bac6] transition-colors duration-[var(--dur-standard)]">
+              {l}
+            </li>
+          ))}
+        </ol>
+
         {/* Journey progress (focus scale) */}
         <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-white/10">
           <div ref={progressBar} className="h-full origin-left bg-[#d5ac70]" style={{ transform: "scaleX(0)" }} />
         </div>
       </div>
+
+      {/* Text alternatives for the visual stage (the stage itself is aria-hidden) */}
+      <p className="sr-only">{microcopy.heroAlt}. {microcopy.eyeAlt}.</p>
+      <p className="sr-only reduced-motion-note">{microcopy.reducedMotion}</p>
 
       {/* ---------------- Flowing chapter copy ---------------- */}
       <div className="relative z-10">{children}</div>

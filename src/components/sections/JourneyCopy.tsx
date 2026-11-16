@@ -2,7 +2,7 @@
  * The readable copy that scrolls over the sticky eye stage. Each [data-step] element is one
  * step of the journey (0 hero, 1 the blur, 2–7 the anatomy chapters). Order matters.
  */
-import { hero, problem, chapters, doctor } from "@/content/site";
+import { hero, problem, chapters } from "@/content/site";
 import { AppScreen, type ScreenKind } from "../AppScreen";
 
 const panel =
@@ -22,8 +22,8 @@ export function JourneyCopy({ lab = false }: { lab?: boolean }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/assets/doctor-thumb.jpg" alt="" width={64} height={64} className="h-8 w-8 rounded-full object-cover ring-1 ring-[#d5ac70]/60" />
             {hero.badge}
-            <span className="text-[#a9bac6]">· {doctor.name}</span>
           </a>
+          <p className="type-label mb-4 text-[#d5ac70]">{hero.eyebrow}</p>
           {lab ? (
             <h1 className="type-display clarity-text max-w-[12ch] text-[#edf3f5]">Eye lab</h1>
           ) : (
@@ -32,14 +32,10 @@ export function JourneyCopy({ lab = false }: { lab?: boolean }) {
           <p className="type-lead mt-6 max-w-[34rem] text-[#c9d6de]">{hero.lead}</p>
           <div className="mt-10 flex flex-wrap gap-3">
             <a href="#demo" className="btn btn-primary">{hero.primaryCta}</a>
-            <a href="#cornea" className="btn btn-secondary">{hero.secondaryCta}</a>
-          </div>
-          <div className="mt-16 flex items-center gap-4 text-sm text-[#a9bac6]" aria-hidden="true">
-            <span className="focus-scale relative block h-px w-28 bg-white/25">
-              <span className="absolute -top-1.5 left-0 block h-3 w-px bg-[#d5ac70]" />
-              <span className="absolute -top-2 right-0 text-[10px] leading-none text-[#a9bac6]">∞</span>
-            </span>
-            {hero.scrollCue}
+            <a href="#blur" className="btn btn-secondary">
+              {hero.secondaryCta}
+              <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
       </div>
@@ -50,7 +46,7 @@ export function JourneyCopy({ lab = false }: { lab?: boolean }) {
           <p className="type-label text-[var(--accent-text)]">{problem.kicker}</p>
           <h2 className="type-h2 mt-3">{problem.title}</h2>
           <p className="mt-4 text-[var(--text-muted)]">{problem.lead}</p>
-          <ul className="mt-5 space-y-2 md:hidden">
+          <ul className="mt-5 space-y-2 md:hidden" aria-label="What that looks like">
             {problem.notes.map((n) => (
               <li key={n.label} className="flex gap-3 text-sm text-[var(--text-muted)]">
                 <span className="mt-2 block h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--beam)]" />
@@ -58,6 +54,7 @@ export function JourneyCopy({ lab = false }: { lab?: boolean }) {
               </li>
             ))}
           </ul>
+          <p className="mt-6 border-t border-white/15 pt-4 font-[family-name:var(--font-sora)] text-lg font-medium text-[var(--accent-text)]">{problem.transition}</p>
         </article>
       </div>
 
@@ -67,11 +64,12 @@ export function JourneyCopy({ lab = false }: { lab?: boolean }) {
           key={c.id}
           data-step={i + 2}
           id={c.id}
-          className={`flex px-[var(--page-gutter)] py-16 max-md:items-end ${c.id === "lens" ? "min-h-[115svh] items-start pt-[22svh]" : "min-h-[85svh] items-center"}`}
+          className={`flex px-[var(--page-gutter)] py-16 max-md:items-end ${c.id === "lens" ? "min-h-[130svh] flex-col items-start justify-start pt-[18svh] max-md:items-stretch" : "min-h-[90svh] items-center"}`}
         >
           <article className={panel} aria-labelledby={`${c.id}-title`}>
             <p className="type-label text-[var(--accent-text)]">{c.kicker}</p>
             <h2 id={`${c.id}-title`} className="mt-3 font-[family-name:var(--font-sora)] text-[clamp(1.75rem,2.5vw,2.375rem)] font-semibold leading-[1.12] tracking-[-0.035em]">{c.title}</h2>
+            <p className="mt-3 text-[0.95rem] leading-relaxed text-[var(--text-muted)]">{c.lead}</p>
             <p className="mt-4 border-l border-white/25 pl-3 text-sm text-[var(--text-muted)]">{c.anatomy}</p>
             <h3 className="mt-5 text-lg font-semibold">{c.module}</h3>
             <ul className="mt-2 space-y-1.5">
@@ -90,6 +88,12 @@ export function JourneyCopy({ lab = false }: { lab?: boolean }) {
               />
             )}
           </article>
+          {c.moment && (
+            <p aria-hidden="true" className="moment-line pointer-events-none mt-10 max-w-[14ch] font-[family-name:var(--font-sora)] text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.04em] text-[#edf3f5]">
+              {c.moment}
+            </p>
+          )}
+          {c.moment && <p className="sr-only">{c.moment}</p>}
         </div>
       ))}
     </>

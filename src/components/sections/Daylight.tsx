@@ -1,4 +1,4 @@
-import { doctor, clarity, security, footer, site } from "@/content/site";
+import { doctor, clarity, security, footer, contact } from "@/content/site";
 
 /** Content still in [brackets] is a placeholder and isn't rendered. */
 const isPlaceholder = (v: string) => v.trim().startsWith("[");
@@ -20,6 +20,7 @@ export function DoctorSection() {
             <span className="block font-[family-name:var(--font-sora)] text-xl font-semibold tracking-tight">{doctor.name}</span>
             <span className="block text-sm text-[var(--text-muted)]">{doctor.qualification}</span>
             <span className="block text-sm text-[var(--text-muted)]">{doctor.registration}</span>
+            <span className="block text-sm text-[var(--text-muted)]">{doctor.role}</span>
             {!isPlaceholder(doctor.clinic) && (
               <span className="block text-sm text-[var(--text-muted)]">
                 {doctor.clinic}
@@ -33,20 +34,15 @@ export function DoctorSection() {
           <p className="type-label text-[var(--accent-text)]">{clarity.kicker}</p>
           <h2 id="doctor-title" className="type-h1 mt-3 max-w-[14ch]">{clarity.title}</h2>
           <p className="type-lead mt-6 max-w-[38rem] text-[var(--text-muted)]">{clarity.lead}</p>
-          {/* TODO: replace with the doctor's approved quote */}
-          <blockquote className="mt-10 max-w-[38rem] border-l-2 border-[var(--accent)] pl-6">
-            <p className="font-[family-name:var(--font-sora)] text-[clamp(1.25rem,2vw,1.6rem)] font-medium leading-snug tracking-tight">
-              “{doctor.quote}”
-            </p>
-            <footer className="mt-4 text-sm text-[var(--text-muted)]">
-              {doctor.name}, {doctor.role}
-            </footer>
-          </blockquote>
-          <div className="mt-8 max-w-[38rem] space-y-3 text-[var(--text-muted)]">
-            {doctor.story.filter((p) => !isPlaceholder(p)).map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
+          {/* The quote shows only once the doctor's own words replace the [placeholder] in src/content/site.ts. */}
+          {!isPlaceholder(doctor.quote) && (
+            <blockquote className="mt-10 max-w-[38rem] border-l-2 border-[var(--accent)] pl-6">
+              <p className="font-[family-name:var(--font-sora)] text-[clamp(1.25rem,2vw,1.6rem)] font-medium leading-snug tracking-tight">“{doctor.quote}”</p>
+              <footer className="mt-4 text-sm text-[var(--text-muted)]">
+                {doctor.name}, {doctor.role}
+              </footer>
+            </blockquote>
+          )}
         </div>
       </div>
     </section>
@@ -77,12 +73,16 @@ export function SecuritySection() {
 
 export function Footer() {
   return (
-    <footer className="bg-[#101c2a] px-[var(--page-gutter)] py-14 text-[#a9bac6]" data-theme="optical">
+    <footer className="bg-[#101c2a] px-[var(--page-gutter)] py-12 text-[#a9bac6]" data-theme="optical">
       <div className="mx-auto flex max-w-[var(--content-max)] flex-col gap-8 md:flex-row md:items-end md:justify-between">
-        <div>
+        <div className="text-sm">
           <p className="font-[family-name:var(--font-sora)] text-2xl font-semibold tracking-tight text-[#edf3f5]">PPMS</p>
-          <p className="mt-2 max-w-[28rem] text-sm">{footer.tagline}</p>
-          <p className="mt-1 text-sm">{footer.company}</p>
+          <p className="mt-2">{footer.title}</p>
+          <p className="mt-1">{footer.designedBy}</p>
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+            <a className="hover:text-[#edf3f5] hover:underline underline-offset-4" href={`mailto:${contact.email}`}>{contact.email}</a>
+            <a className="hover:text-[#edf3f5] hover:underline underline-offset-4" href={contact.phoneLink}>{contact.phone}</a>
+          </p>
         </div>
         <div className="flex flex-col gap-3 text-sm md:items-end">
           <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2">
@@ -92,8 +92,8 @@ export function Footer() {
               </a>
             ))}
           </nav>
+          <p>{footer.company}</p>
           <p>{footer.legal}</p>
-          <p className="sr-only">{site.fullName}</p>
         </div>
       </div>
     </footer>

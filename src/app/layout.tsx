@@ -20,7 +20,7 @@ const plex = IBM_Plex_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "PPMS: Ophthalmology practice management, designed by a doctor",
+    default: site.title,
     template: "%s · PPMS",
   },
   description: site.description,
@@ -39,14 +39,14 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "PPMS",
     locale: site.locale,
-    title: "PPMS: See your practice clearly",
-    description: site.description,
+    title: site.ogTitle,
+    description: site.ogDescription,
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "A macro photograph of a human eye beside the words: See your practice clearly. PPMS for ophthalmology." }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PPMS: See your practice clearly",
-    description: site.description,
+    title: site.ogTitle,
+    description: site.ogDescription,
     images: ["/og-image.jpg"],
   },
   authors: [{ name: doctor.name }],
