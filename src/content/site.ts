@@ -18,8 +18,8 @@ export const site = {
   companyCity: "Bengaluru",
   companyUrl: "https://rapdfly.com",
   tagline: "Manage. Care. Grow.",
-  // TODO: set the production URL (used for canonical, Open Graph and schema).
-  url: "https://ppms.example.com",
+  // Production URL (canonical, Open Graph and schema). TODO: switch to the custom domain once one is attached in Vercel.
+  url: "https://ppms-website.vercel.app",
   description:
     "PPMS is practice management software for eye clinics and eye hospitals, designed by a practising ophthalmologist. Registration, OPD queue, ophthalmic EMR, surgery and IOL records, investigations, billing, pharmacy, optical and analytics in one system.",
   locale: "en_IN",
