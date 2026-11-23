@@ -15,6 +15,13 @@ const WIDTHS = {
   fundus: [480, 960],
   atmosphere: [768, 1280],
   device: [768, 1280, 1672],
+  "why-traffic": [640, 1024, 1600],
+  "why-consult": [640, 1024, 1600],
+  "why-centre": [640, 1024, 1600],
+  "why-servers": [640, 1024, 1600],
+  "why-listen": [640, 1024, 1600],
+  "why-bridge": [640, 1024, 1600],
+  "why-console": [640, 1024, 1600],
 };
 
 await mkdir(OUT, { recursive: true });

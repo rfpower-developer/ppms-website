@@ -5,14 +5,17 @@ import { useEffect, useState } from "react";
 import { nav, hero } from "@/content/site";
 
 /** Fixed header that switches to dark text once the reader reaches the daylight sections. */
-/** `daylight`: pages without the dark eye journey (e.g. legal pages) start with the light header. */
-export function Header({ daylight = false }: { daylight?: boolean }) {
-  const [light, setLight] = useState(daylight);
+/**
+ * `daylight`: pages without the dark eye journey (e.g. legal pages) start with the light header.
+ * `darkHero`: id of a dark opening section; the header stays dark over it, then turns light.
+ */
+export function Header({ daylight = false, darkHero }: { daylight?: boolean; darkHero?: string }) {
+  const [light, setLight] = useState(daylight && !darkHero);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (daylight) return;
-    const journey = document.getElementById("journey");
+    if (daylight && !darkHero) return;
+    const journey = document.getElementById(darkHero ?? "journey");
     const update = () => {
       const end = journey ? journey.getBoundingClientRect().bottom : 0;
       setLight(end < 64);
@@ -20,7 +23,7 @@ export function Header({ daylight = false }: { daylight?: boolean }) {
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
-  }, [daylight]);
+  }, [daylight, darkHero]);
 
   const tone = light
     ? "bg-[rgba(248,250,252,.85)] text-[var(--text)] border-[var(--line)]"

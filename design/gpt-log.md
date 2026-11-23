@@ -106,3 +106,89 @@ Transfer note: the browser pane's downloads land in ~/Downloads after 1–2 minu
 - Rule: "Let the visuals be cinematic. Let the words be clinical."
 
 **Decision:** applied all, except: the badge stays "Designed by a doctor" (the brief's wording; ChatGPT suggested "Designed by an ophthalmologist"); the form error drops "Please" (UX-writing guidance); the duration and response-time promises are marked TODO.
+
+---
+
+## 6. Why PPMS page: visual storyboard (23 Nov 2026)
+
+Conversation: "Visual Storyboard Plan". The PPMS palette now matches the app (#06231f/#0c403c, #0f766e, #ccfbf1, #f8fafc, #042f2e).
+
+**Prompt (summary):** Long-form "Why PPMS" page publishing the founder's narrative verbatim. Storyboard its 9 beats (max 6 photoreal
+images + 3 code-built graphics), give exact image prompts in the palette (photoreal, cinematic, no faces, logos or readable text),
+and short framing content to add around the narrative: chapter labels, captions, graphic labels (illustrative only).
+
+**Answer summary:** "From fragmented practice to quiet sovereignty": a cinematic documentary about a surgeon's working life that
+resolves into a calm product story.
+| Beat | Label | Visual | Caption |
+|---|---|---|---|
+| 01 | The Breaking Point | Photo: Bengaluru evening traffic from a car, scrubs at the frame edge | A day divided between surgery and systems. |
+| 02 | Kill the Keyboard | Photo: consultation, hands away from the keyboard, tablet face-down | More eye contact. Less screen time. |
+| 03 | Beyond the EMR | SVG: clinician at the centre of craft, history, practice health, academic legacy | Built around the clinician, not the institution. |
+| 04 | The Fragmented Legacy | Photo: three separated server rows in a hospital server room | Your work deserves more than scattered records. |
+| 05 | A Living Scorecard | SVG: illustrative outcome trend + milestones + academic export | A career you can see, study and grow. |
+| 06 | Financial Sovereignty | SVG: illustrative SWOT + collection reconciliation | Understand the practice behind the medicine. |
+| 07 | Invisible Intelligence | Photo: discreet tabletop microphone in a consultation room | Intelligence that listens without interrupting. |
+| 08 | The Bridge Home | Photo: glass bridge between two hospital buildings | One private home for your clinical history. |
+| 09 | Your Sovereign Console | Photo: private ophthalmologist's workspace at sunrise | Your craft. Your practice. Your legacy. |
+
+Rules from ChatGPT: keep the narrative as selectable HTML; text on opaque or gradient backing, never over busy photos; graphics
+are labelled "Illustrative" with no fabricated counts or percentages; no fictional PPMS dashboards inside photos; reduced-motion
+support; 4:5 crops on mobile.
+
+**Decision:** adopted.
+
+### Why PPMS images (ChatGPT image generation, 23 Nov 2026)
+
+Shared spec in every prompt: photoreal cinematic editorial, 16:9, PPMS palette (#06231f, #0c403c, #0f766e, #ccfbf1), no faces,
+logos, readable text or watermark. Originals in `design/source-images/why-*.png` (≈1672×941), optimised to
+`public/assets/why-*-{640,1024,1600}.{avif,webp}` + JPEG fallback.
+
+| # | File | Prompt (summary) | Result |
+|---|---|---|---|
+| 1 | `why-traffic` | Inside a car in Bengaluru evening traffic after rain, metro line, brake lights, teal scrub shoulder at the right edge, hospital bag; left 45% dark | Excellent. Opening background |
+| 2 | `why-consult` | Ophthalmology consultation, clinician and patient shoulders-down, hands away from the keyboard, tablet flat, slit lamp behind | Excellent. No faces, natural |
+| 3 | `why-servers` | Hospital server room, three separated rack rows, green status lights, dark negative space left | Excellent |
+| 4 | `why-listen` | Discreet tabletop microphone by a notebook and slit lamp; consultation soft-focus behind | Very good. Background figures out of focus, faces not visible |
+| 5 | `why-bridge` | Enclosed glass bridge between two hospital buildings, teal framing to mint daylight | Excellent |
+| 6 | `why-console` | Private ophthalmologist's workspace at sunrise, walnut desk on the left third with laptop, trial frame and slit lamp; right half calm dark green | Excellent. Closing background |
+
+The three graphics (capability map, living scorecard, practice SWOT) are built in code (`src/components/why/WhyGraphics.tsx`)
+and labelled "Concept" / "Illustrative", with no numbers presented as real.
+
+---
+
+## 7. "Built around the clinician" graphic redesign (23 Nov 2026)
+
+**Prompt (summary):** Redesign the beat-03 graphic (was: a clinician circle with 4 dashed lines to boxes) so it instantly shows
+that generic EMR/HMIS software is built around the institution, while PPMS is built around the clinician. Inline SVG + CSS in React,
+PPMS palette, Sora labels, readable at 360px (≥12px), conceptual only, one animation that plays once on reveal (<2.5s),
+reduced-motion static version, accessible text alternative. Asked for 2 concepts, a recommendation, and complete code.
+
+**Answer summary:**
+- Option A, "The centre of gravity" (recommended): two panels side by side. A muted, grey institution-centred hub (building
+  icon) orbited by Beds, Billing and Inventory, beside a dark-teal clinician-centred core connected to Clinical craft,
+  Patient history, Practice health and Academic legacy.
+- Option B, "The architecture shift": a rigid vertical stack versus an assembling constellation.
+- Animation (2.2s, once): the institution side settles (0–0.65s) → halo scales in (0.55s) → core, ring and figure fade in
+  (0.65s) → connections draw outward (1.15s) → nodes (1.65s) → labels (1.8s). Separate vertical SVG for phones; static
+  under prefers-reduced-motion. ChatGPT's own caveats: raise its 10px labels to ≥12px, and give the halo
+  `transform-box: fill-box; transform-origin: center`.
+- Its note: the institutional side never collapses or disappears, so the graphic shows a different philosophy
+  without disparaging hospital systems.
+
+**Decision:** built Option A in `src/components/why/WhyGraphics.tsx` (CSS in `globals.css`, `.beyond-emr`), with these changes:
+both of ChatGPT's caveats applied; sentence-case kickers instead of all caps; "Inventory" shortened to "Stock" to fit inside its
+node at 12px; the clinician figure nudged up so the "Clinician" label clears it; mobile viewBox 300 wide (text renders ≥14px at 390px).
+
+**Superseded the same day.** The client found the built diagram clumsy, so we sent ChatGPT a critique: three nested
+containers, "Built around…" repeated four times, mismatched geometry on the two sides, and crowded labels. It replied with a
+simplified single-composition version, but the client then asked for a generated image instead of an animated graphic.
+
+### Beat 03 image: `why-centre` (ChatGPT image generation)
+**Prompt (summary):** Top-down overhead editorial photo of an ophthalmologist's desk. A doctor's two hands rest at the centre
+(white coat cuffs, teal scrub sleeves, no face), ringed with generous space by an open trial-lens set (clinical craft), patient
+case files with teal tabs (patient history), a leather ledger with a fountain pen (practice health) and an academic journal with
+a conference lanyard (academic legacy). Matte warm-white stone, soft mint light, PPMS palette, minimalist editorial, no faces,
+logos or readable text. (The first attempt returned no image; resent shorter.)
+**Result:** Excellent. Reads literally as "built around the clinician". Used full-bleed in chapter 03, with the mobile crop
+centred on the hands. The diagram component and its CSS were removed.
