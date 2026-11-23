@@ -29,13 +29,13 @@ if (!existsSync("public/assets/doctor.jpg")) {
 // Open Graph image 1200×630: the hero eye with the headline.
 const og = `
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#101c2a" stop-opacity=".92"/><stop offset=".55" stop-color="#101c2a" stop-opacity=".45"/><stop offset="1" stop-color="#101c2a" stop-opacity="0"/></linearGradient></defs>
+  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#06231f" stop-opacity=".92"/><stop offset=".55" stop-color="#06231f" stop-opacity=".45"/><stop offset="1" stop-color="#06231f" stop-opacity="0"/></linearGradient></defs>
   <rect width="1200" height="630" fill="url(#g)"/>
-  <text x="72" y="250" font-family="Helvetica Neue, Helvetica, Arial" font-weight="700" font-size="76" fill="#edf3f5" letter-spacing="-3">See your</text>
-  <text x="72" y="336" font-family="Helvetica Neue, Helvetica, Arial" font-weight="700" font-size="76" fill="#edf3f5" letter-spacing="-3">practice clearly.</text>
-  <text x="74" y="410" font-family="Helvetica Neue, Helvetica, Arial" font-size="28" fill="#c9d6de">PPMS · Ophthalmology practice management</text>
-  <rect x="74" y="460" width="300" height="48" rx="24" fill="#d5ac70"/>
-  <text x="98" y="492" font-family="Helvetica Neue, Helvetica, Arial" font-weight="600" font-size="22" fill="#101c2a">Designed by a doctor</text>
+  <text x="72" y="250" font-family="Helvetica Neue, Helvetica, Arial" font-weight="700" font-size="76" fill="#f0fdfa" letter-spacing="-3">See your</text>
+  <text x="72" y="336" font-family="Helvetica Neue, Helvetica, Arial" font-weight="700" font-size="76" fill="#f0fdfa" letter-spacing="-3">practice clearly.</text>
+  <text x="74" y="410" font-family="Helvetica Neue, Helvetica, Arial" font-size="28" fill="#cfe7e2">PPMS · Ophthalmology practice management</text>
+  <rect x="74" y="460" width="300" height="48" rx="24" fill="#0f766e"/>
+  <text x="98" y="492" font-family="Helvetica Neue, Helvetica, Arial" font-weight="600" font-size="22" fill="#ffffff">Designed by a doctor</text>
 </svg>`;
 await sharp("design/source-images/hero-eye.png")
   .resize(1200, 630, { fit: "cover", position: "right" })

@@ -10,6 +10,27 @@ Source: ChatGPT (see `gpt-log.md` §2), reviewed and adopted by Claude. Implemen
 cinematic medical renders, real materials. No flat vector illustration or cartoon anatomy. Motion is camera
 language (dolly, focus pull, light falloff), not motion graphics.
 
+> **Update (23 Nov 2026): retheme to the PPMS app palette.** At the client's request, the site's colours now match the
+> live PPMS build (ppmsai.com, `--rf-*` / `--color-primary-*` tokens). This replaces the bronze-and-navy palette below;
+> type, spacing, radii and motion are unchanged (Sora is also the app's display face).
+>
+> | Token | Daylight | Optical (dark) | Source in the PPMS app |
+> |---|---|---|---|
+> | `--bg` | `#f8fafc` | `#06231f` | `--rf-background`; sidebar gradient end |
+> | `--surface` | `#f0fdfa` | `#0a3532` | `--rf-primary-light`; sidebar mid |
+> | `--surface-raised` | `#ffffff` | `#0c403c` | `--rf-surface`; sidebar start |
+> | `--text` | `#111827` | `#f0fdfa` | `--rf-text-primary` |
+> | `--heading` | `#042f2e` | `#f0fdfa` | marketing h1 colour |
+> | `--text-muted` | `#64748b` | `#9dc4be` | `--rf-text-muted`; sidebar nav text |
+> | `--accent` | `#0d9488` | `#2dd4bf` | `--color-primary-600 / -400` |
+> | `--accent-text` (buttons, links) | `#0f766e` | `#5eead4` | `--rf-primary` |
+> | `--accent-hover` / pressed | `#115e59` / `#134e4a` | `#99f6e4` | `--rf-primary-hover / -pressed` |
+> | `--beam` | `#ccfbf1` | `#5eead4` | `--rf-primary-soft` |
+> | `--line` | `#e2e8f0` | `#1f5550` | `--rf-border` |
+> | shadows | `#14242b` at 4–14% | | `--shadow-soft / -lifted / -floating` |
+>
+> Contrast: `#0f766e` on white 5.5:1, `#64748b` on `#f8fafc` 4.6:1, `#9dc4be` on `#06231f` 8.8:1. Lighthouse accessibility is 100.
+
 ## 1. Colour
 
 | Token | Daylight | Optical chamber | Use |

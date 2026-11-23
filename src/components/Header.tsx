@@ -23,8 +23,8 @@ export function Header({ daylight = false }: { daylight?: boolean }) {
   }, [daylight]);
 
   const tone = light
-    ? "bg-[rgba(245,245,241,.82)] text-[var(--text)] border-[var(--line)]"
-    : "bg-[rgba(16,28,42,.55)] text-[#edf3f5] border-white/10";
+    ? "bg-[rgba(248,250,252,.85)] text-[var(--text)] border-[var(--line)]"
+    : "bg-[rgba(6,35,31,.55)] text-[#f0fdfa] border-white/10";
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-colors duration-[var(--dur-standard)] ${tone}`} data-theme={light ? "daylight" : "optical"}>
@@ -34,9 +34,9 @@ export function Header({ daylight = false }: { daylight?: boolean }) {
         </Link>
         <nav aria-label="Main" className="ml-auto hidden items-center gap-6 text-sm md:flex">
           {nav.map((n) => (
-            <a key={n.href} href={n.href} className="opacity-85 underline-offset-4 hover:underline hover:opacity-100">
+            <Link key={n.href} href={n.href} className="opacity-85 underline-offset-4 hover:underline hover:opacity-100">
               {n.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <Link href="/#demo" className="btn btn-primary ml-auto !min-h-9 !py-1.5 !px-3 !text-sm md:ml-0 md:!min-h-10 md:!px-4">
@@ -59,9 +59,9 @@ export function Header({ daylight = false }: { daylight?: boolean }) {
       {open && (
         <nav id="mobile-nav" aria-label="Main" className="border-t border-current/10 px-[var(--page-gutter)] pb-4 md:hidden">
           {nav.map((n) => (
-            <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="block py-3 text-base">
+            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block py-3 text-base">
               {n.label}
-            </a>
+            </Link>
           ))}
         </nav>
       )}

@@ -7,10 +7,10 @@ export function DoctorSection() {
   return (
     <section id="doctor" aria-labelledby="doctor-title" className="relative overflow-hidden bg-[var(--bg)] px-[var(--page-gutter)] pt-16 pb-[var(--section-gap)] md:pt-24">
       {/* Soft daylight falling across the section */}
-      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[42rem] w-[42rem] rounded-full" style={{ background: "radial-gradient(closest-side, rgba(255,241,206,.9), rgba(255,241,206,0))" }} />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[42rem] w-[42rem] rounded-full" style={{ background: "radial-gradient(closest-side, rgba(204,251,241,.9), rgba(204,251,241,0))" }} />
       <div className="relative mx-auto grid max-w-[var(--content-max)] items-center gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-20">
         <figure className="reveal relative mx-auto w-full max-w-[15rem] md:max-w-[26rem]">
-          <div aria-hidden="true" className="absolute -inset-6 rounded-[36px] opacity-80 blur-2xl" style={{ background: "radial-gradient(60% 60% at 50% 40%, rgba(248,220,163,.75), rgba(184,141,88,.15) 70%, transparent)" }} />
+          <div aria-hidden="true" className="absolute -inset-6 rounded-[36px] opacity-80 blur-2xl" style={{ background: "radial-gradient(60% 60% at 50% 40%, rgba(153,246,228,.6), rgba(13,148,136,.12) 70%, transparent)" }} />
           <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-xl)] border border-white/80 shadow-[var(--shadow-lg)] ring-1 ring-[var(--accent)]/30">
             {/* Doctor photo: public/assets/doctor.jpg (4:5). Source: design/source-images/doctor-original.jpg */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -73,21 +73,21 @@ export function SecuritySection() {
 
 export function Footer() {
   return (
-    <footer className="bg-[#101c2a] px-[var(--page-gutter)] py-12 text-[#a9bac6]" data-theme="optical">
+    <footer className="bg-[#06231f] px-[var(--page-gutter)] py-12 text-[#9dc4be]" data-theme="optical">
       <div className="mx-auto flex max-w-[var(--content-max)] flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div className="text-sm">
-          <p className="font-[family-name:var(--font-sora)] text-2xl font-semibold tracking-tight text-[#edf3f5]">PPMS</p>
+          <p className="font-[family-name:var(--font-sora)] text-2xl font-semibold tracking-tight text-[#f0fdfa]">PPMS</p>
           <p className="mt-2">{footer.title}</p>
           <p className="mt-1">{footer.designedBy}</p>
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
-            <a className="hover:text-[#edf3f5] hover:underline underline-offset-4" href={`mailto:${contact.email}`}>{contact.email}</a>
-            <a className="hover:text-[#edf3f5] hover:underline underline-offset-4" href={contact.phoneLink}>{contact.phone}</a>
+            <a className="hover:text-[#f0fdfa] hover:underline underline-offset-4" href={`mailto:${contact.email}`}>{contact.email}</a>
+            <a className="hover:text-[#f0fdfa] hover:underline underline-offset-4" href={contact.phoneLink}>{contact.phone}</a>
           </p>
         </div>
         <div className="flex flex-col gap-3 text-sm md:items-end">
           <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2">
             {footer.links.map((l) => (
-              <a key={l.label} href={l.href} className="underline-offset-4 hover:text-[#edf3f5] hover:underline">
+              <a key={l.label} href={l.href} className="underline-offset-4 hover:text-[#f0fdfa] hover:underline">
                 {l.label}
               </a>
             ))}

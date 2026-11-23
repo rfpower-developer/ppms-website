@@ -428,14 +428,14 @@ export function Journey({ children }: { children: React.ReactNode }) {
               <stop offset="1" stopColor="#fff" />
             </radialGradient>
             <radialGradient id={`glow-${def.key}`}>
-              <stop offset="0" stopColor="#9fd9ed" stopOpacity="0.55" />
-              <stop offset="1" stopColor="#9fd9ed" stopOpacity="0" />
+              <stop offset="0" stopColor="#5eead4" stopOpacity="0.55" />
+              <stop offset="1" stopColor="#5eead4" stopOpacity="0" />
             </radialGradient>
             <linearGradient id={`beamfill-${def.key}`} x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stopColor="#fff1ce" stopOpacity="0" />
-              <stop offset="0.16" stopColor="#fff1ce" stopOpacity="0.32" />
+              <stop offset="0" stopColor="#ccfbf1" stopOpacity="0" />
+              <stop offset="0.16" stopColor="#ccfbf1" stopOpacity="0.32" />
               <stop offset="0.6" stopColor="#cfeefa" stopOpacity="0.38" />
-              <stop offset="1" stopColor="#9fd9ed" stopOpacity="0.5" />
+              <stop offset="1" stopColor="#5eead4" stopOpacity="0.5" />
             </linearGradient>
             <filter id={`soft-${def.key}`} x="-20%" y="-80%" width="140%" height="260%">
               <feGaussianBlur stdDeviation={def.w * 0.014} />
@@ -463,7 +463,7 @@ export function Journey({ children }: { children: React.ReactNode }) {
             <path
               data-part="core"
               d=""
-              fill="#fffaf0"
+              fill="#f0fdfa"
               opacity="0.45"
               filter={`url(#softcore-${def.key})`}
             />
@@ -505,7 +505,7 @@ export function Journey({ children }: { children: React.ReactNode }) {
       <div
         ref={stage}
         className="sticky top-0 h-[100svh] w-full overflow-hidden"
-        style={{ background: "#101c2a", marginBottom: "-100svh" }}
+        style={{ background: "#06231f", marginBottom: "-100svh" }}
         aria-hidden="true"
       >
         {/* Chamber (eye scenes) sits at the back; hero and clinic fade over it. */}
@@ -517,7 +517,7 @@ export function Journey({ children }: { children: React.ReactNode }) {
 
         <div ref={clinicLayer} className="absolute inset-0 overflow-hidden" style={{ opacity: 0 }}>
           {armed && <Picture name="clinic" alt="" sizes="100vw" className="absolute inset-0 h-full w-full" imgClassName="h-full w-full object-cover" style={{ willChange: "transform, filter" }} />}
-          <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(16,28,42,.55), rgba(16,28,42,.1) 60%)" }} />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(6,35,31,.55), rgba(6,35,31,.1) 60%)" }} />
           {problem.notes.map((n, i) => (
             <div
               key={n.label}
@@ -527,24 +527,24 @@ export function Journey({ children }: { children: React.ReactNode }) {
               className="absolute hidden md:block"
               style={{ left: `${n.x * 100}%`, top: `${n.y * 100}%`, opacity: 0 }}
             >
-              <span className="block h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#fff1ce] bg-[#fff1ce]/30" />
-              <span className="glass mt-2 block max-w-[15rem] rounded-md px-3 py-1.5 text-sm text-[#edf3f5]">{n.label}</span>
+              <span className="block h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#ccfbf1] bg-[#ccfbf1]/30" />
+              <span className="glass mt-2 block max-w-[15rem] rounded-md px-3 py-1.5 text-sm text-[#f0fdfa]">{n.label}</span>
             </div>
           ))}
         </div>
 
         <div ref={heroLayer} className="absolute inset-0 overflow-hidden">
           <Picture name="hero-eye" alt="" sizes="100vw" priority className="absolute inset-0 h-full w-full" imgClassName="h-full w-full object-cover object-[65%_50%]" style={{ willChange: "transform, filter", filter: "blur(24px) saturate(.55) contrast(.85)", transform: "scale(1.02)" }} />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(16,28,42,.85) 0%, rgba(16,28,42,.45) 45%, rgba(16,28,42,0) 75%)" }} />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(6,35,31,.85) 0%, rgba(6,35,31,.45) 45%, rgba(6,35,31,0) 75%)" }} />
         </div>
 
         {/* Label for the structure the light has reached */}
         <div ref={label} className="pointer-events-none absolute left-0 top-0 z-10" style={{ opacity: 0 }}>
-          <span className="absolute -left-[7px] -top-[7px] block h-[14px] w-[14px] rounded-full border border-[#9fd9ed] shadow-[0_0_12px_#9fd9ed]" />
-          <span className="label-line absolute left-0 top-0 block h-px w-14 origin-left -rotate-[35deg] bg-[#9fd9ed]/70 max-md:w-10" />
+          <span className="absolute -left-[7px] -top-[7px] block h-[14px] w-[14px] rounded-full border border-[#5eead4] shadow-[0_0_12px_#5eead4]" />
+          <span className="label-line absolute left-0 top-0 block h-px w-14 origin-left -rotate-[35deg] bg-[#5eead4]/70 max-md:w-10" />
           <span className="label-card glass absolute left-11 -top-20 block w-56 rounded-md px-3 py-2 max-md:left-6 max-md:-top-16 max-md:w-44">
-            <span ref={labelName} className="block text-sm font-semibold text-[#edf3f5]" />
-            <span ref={labelLine} className="block text-xs leading-snug text-[#a9bac6]" />
+            <span ref={labelName} className="block text-sm font-semibold text-[#f0fdfa]" />
+            <span ref={labelLine} className="block text-xs leading-snug text-[#9dc4be]" />
           </span>
         </div>
 
@@ -554,22 +554,22 @@ export function Journey({ children }: { children: React.ReactNode }) {
           className="absolute bottom-[7vh] right-[3vw] z-10 hidden w-[min(14vw,170px)] md:block"
           style={{ opacity: 0, visibility: "hidden" }}
         >
-          <div className="aspect-square overflow-hidden rounded-full border border-[#9fd9ed]/30 shadow-[0_0_60px_rgba(159,217,237,.18)]">
+          <div className="aspect-square overflow-hidden rounded-full border border-[#5eead4]/30 shadow-[0_0_60px_rgba(94,234,212,.18)]">
             {armed && <Picture name="clinic" alt="" sizes="240px" className="block h-full w-full" imgClassName="h-full w-full scale-110 object-cover" />}
           </div>
-          <p className="mt-3 text-center text-xs text-[#a9bac6]">What the eye sees</p>
+          <p className="mt-3 text-center text-xs text-[#9dc4be]">What the eye sees</p>
         </div>
 
         {/* Film grain + edge vignette */}
-        <div className="grain pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(6,12,20,.55) 100%)" }} />
+        <div className="grain pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(2,18,16,.55) 100%)" }} />
 
         {/* Daylight wash: the optical chamber opens back into the clinic */}
-        <div ref={daylight} className="absolute inset-0 z-20" style={{ opacity: 0, background: "radial-gradient(ellipse at 70% 30%, #fff1ce 0%, #e7e9e6 55%)" }} />
+        <div ref={daylight} className="absolute inset-0 z-20" style={{ opacity: 0, background: "radial-gradient(ellipse at 70% 30%, #ccfbf1 0%, #f8fafc 55%)" }} />
 
         {/* Chapter progress labels */}
-        <ol ref={chapterNav} className="chapter-nav absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-white/10 bg-[rgba(16,28,42,.55)] px-2 py-1.5 text-xs backdrop-blur-md md:flex" style={{ opacity: 0 }}>
+        <ol ref={chapterNav} className="chapter-nav absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-white/10 bg-[rgba(6,35,31,.55)] px-2 py-1.5 text-xs backdrop-blur-md md:flex" style={{ opacity: 0 }}>
           {microcopy.chapterLabels.map((l) => (
-            <li key={l} data-active="0" className="rounded-full px-2.5 py-1 text-[#a9bac6] transition-colors duration-[var(--dur-standard)]">
+            <li key={l} data-active="0" className="rounded-full px-2.5 py-1 text-[#9dc4be] transition-colors duration-[var(--dur-standard)]">
               {l}
             </li>
           ))}
@@ -577,7 +577,7 @@ export function Journey({ children }: { children: React.ReactNode }) {
 
         {/* Journey progress (focus scale) */}
         <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-white/10">
-          <div ref={progressBar} className="h-full origin-left bg-[#d5ac70]" style={{ transform: "scaleX(0)" }} />
+          <div ref={progressBar} className="h-full origin-left bg-[#2dd4bf]" style={{ transform: "scaleX(0)" }} />
         </div>
       </div>
 

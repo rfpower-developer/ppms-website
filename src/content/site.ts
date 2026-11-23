@@ -60,6 +60,7 @@ export const contact = {
 
 export const nav = [
   { label: "How it works", href: "/#journey" },
+  { label: "Why PPMS", href: "/why-ppms/" },
   { label: "Designed by a doctor", href: "/#doctor" },
   { label: "Features", href: "/#features" },
   { label: "Security", href: "/#security" },
@@ -282,6 +283,7 @@ export const footer = {
   designedBy: "Designed by Dr. Darshan Sai",
   company: "A product of Rapdfly Private Limited, Bengaluru",
   links: [
+    { label: "Why PPMS", href: "/why-ppms/" },
     { label: "Privacy Policy", href: "/privacy/" },
     { label: "Terms", href: "/terms/" },
     { label: "Cookie Policy", href: "/cookies/" },

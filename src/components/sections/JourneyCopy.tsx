@@ -16,20 +16,20 @@ export function JourneyCopy({ lab = false }: { lab?: boolean }) {
         <div className="max-w-[44rem]">
           <a
             href="#doctor"
-            className="mb-8 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 py-1.5 pl-1.5 pr-4 text-sm font-medium text-[#edf3f5] backdrop-blur-md transition-colors hover:bg-white/15"
+            className="mb-8 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 py-1.5 pl-1.5 pr-4 text-sm font-medium text-[#f0fdfa] backdrop-blur-md transition-colors hover:bg-white/15"
           >
             {/* Doctor photo thumbnail: public/assets/doctor-thumb.jpg */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/doctor-thumb.jpg" alt="" width={64} height={64} className="h-8 w-8 rounded-full object-cover ring-1 ring-[#d5ac70]/60" />
+            <img src="/assets/doctor-thumb.jpg" alt="" width={64} height={64} className="h-8 w-8 rounded-full object-cover ring-1 ring-[#2dd4bf]/60" />
             {hero.badge}
           </a>
-          <p className="type-label mb-4 text-[#d5ac70]">{hero.eyebrow}</p>
+          <p className="type-label mb-4 text-[#2dd4bf]">{hero.eyebrow}</p>
           {lab ? (
-            <h1 className="type-display clarity-text max-w-[12ch] text-[#edf3f5]">Eye lab</h1>
+            <h1 className="type-display clarity-text max-w-[12ch] text-[#f0fdfa]">Eye lab</h1>
           ) : (
-            <h1 className="type-display clarity-text max-w-[12ch] text-[#edf3f5]">{hero.title}</h1>
+            <h1 className="type-display clarity-text max-w-[12ch] text-[#f0fdfa]">{hero.title}</h1>
           )}
-          <p className="type-lead mt-6 max-w-[34rem] text-[#c9d6de]">{hero.lead}</p>
+          <p className="type-lead mt-6 max-w-[34rem] text-[#cfe7e2]">{hero.lead}</p>
           <div className="mt-10 flex flex-wrap gap-3">
             <a href="#demo" className="btn btn-primary">{hero.primaryCta}</a>
             <a href="#blur" className="btn btn-secondary">
@@ -89,7 +89,7 @@ export function JourneyCopy({ lab = false }: { lab?: boolean }) {
             )}
           </article>
           {c.moment && (
-            <p aria-hidden="true" className="moment-line pointer-events-none mt-10 max-w-[14ch] font-[family-name:var(--font-sora)] text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.04em] text-[#edf3f5]">
+            <p aria-hidden="true" className="moment-line pointer-events-none mt-10 max-w-[14ch] font-[family-name:var(--font-sora)] text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.04em] text-[#f0fdfa]">
               {c.moment}
             </p>
           )}

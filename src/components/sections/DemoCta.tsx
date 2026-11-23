@@ -43,10 +43,10 @@ export function DemoCta() {
     }
   }
 
-  const field = "mt-1 block w-full rounded-[var(--radius-sm)] border border-[#7b8a88] bg-white px-3 py-2.5 text-[var(--text)] placeholder:text-[#6b7876] focus-visible:outline-[3px]";
+  const field = "mt-1 block w-full rounded-[var(--radius-sm)] border border-[#64748b] bg-white px-3 py-2.5 text-[var(--text)] placeholder:text-[#6b7876] focus-visible:outline-[3px]";
   const err = (k: string) =>
     errors[k] ? (
-      <p id={`${k}-err`} className="mt-1 text-sm text-[#9b2c1f]">
+      <p id={`${k}-err`} className="mt-1 text-sm text-[#dc2626]">
         {errors[k]}
       </p>
     ) : null;
@@ -131,7 +131,7 @@ export function DemoCta() {
                 <textarea id="message" name="message" rows={2} className={field} />
               </div>
               {state === "error" && (
-                <p id="form-error" role="alert" className="text-sm text-[#9b2c1f]">{cta.form.error}</p>
+                <p id="form-error" role="alert" className="text-sm text-[#dc2626]">{cta.form.error}</p>
               )}
               <button type="submit" className="btn btn-primary w-full" disabled={state === "sending"}>
                 {state === "sending" ? cta.form.sending : cta.form.submit}
