@@ -80,7 +80,7 @@ export function Footer() {
             <span
               aria-hidden="true"
               className="block h-12 w-12 shrink-0 bg-current"
-              style={{ mask: "url(/logo-mark.png) center / contain no-repeat", WebkitMask: "url(/logo-mark.png) center / contain no-repeat" }}
+              style={{ mask: "url(/assets/logo-mark.png) center / contain no-repeat", WebkitMask: "url(/assets/logo-mark.png) center / contain no-repeat" }}
             />
             PPMS
           </p>
@@ -101,7 +101,7 @@ export function Footer() {
           </nav>
           <a href={site.companyUrl} className="group flex items-center gap-3 underline-offset-4 hover:text-[#f0fdfa]">
             {/* eslint-disable-next-line @next/next/no-img-element -- tiny static logo, no optimisation needed */}
-            <img src="/rapdfly-logo.png" alt="" width={32} height={32} className="h-8 w-8 rounded-[4px]" />
+            <img src="/assets/rapdfly-logo.png" alt="" width={32} height={32} className="h-8 w-8 rounded-[4px]" />
             <span className="group-hover:underline">{footer.company}</span>
           </a>
           <p>{footer.legal}</p>

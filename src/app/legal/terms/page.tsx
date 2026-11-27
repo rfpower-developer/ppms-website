@@ -5,7 +5,7 @@ import { terms } from "@/content/legal";
 export const metadata: Metadata = {
   title: terms.title,
   description: terms.description,
-  alternates: { canonical: "/terms/" },
+  alternates: { canonical: "/legal/terms" },
 };
 
 export default function Page() {

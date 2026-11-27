@@ -41,15 +41,24 @@ export const metadata: Metadata = {
     locale: site.locale,
     title: site.ogTitle,
     description: site.ogDescription,
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "A macro photograph of a human eye beside the words: See your practice clearly. PPMS for ophthalmology." }],
+    images: [{ url: "/assets/og-image.jpg", width: 1200, height: 630, alt: "A macro photograph of a human eye beside the words: See your practice clearly. PPMS for ophthalmology." }],
   },
   twitter: {
     card: "summary_large_image",
     title: site.ogTitle,
     description: site.ogDescription,
-    images: ["/og-image.jpg"],
+    images: ["/assets/og-image.jpg"],
   },
   authors: [{ name: doctor.name }],
+  // Icons live under /assets (not the app/ file convention) so they don't collide with the
+  // PPMS app's own /favicon.ico when both share ppmsai.com.
+  icons: {
+    icon: [
+      { url: "/assets/favicon.ico", sizes: "48x48" },
+      { url: "/assets/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/assets/apple-icon.png", sizes: "180x180" }],
+  },
 };
 
 export const viewport: Viewport = {

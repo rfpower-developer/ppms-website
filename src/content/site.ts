@@ -19,7 +19,7 @@ export const site = {
   companyUrl: "https://rapdfly.com",
   tagline: "Manage. Care. Grow.",
   // Production URL (canonical, Open Graph and schema). TODO: switch to the custom domain once one is attached in Vercel.
-  url: "https://ppms-website.vercel.app",
+  url: "https://ppmsai.com",
   // SEO & meta (CONTENT.md)
   title: "PPMS: Patient Management System for Ophthalmology Clinics",
   description:
@@ -60,7 +60,7 @@ export const contact = {
 
 export const nav = [
   { label: "How it works", href: "/#journey" },
-  { label: "Why PPMS", href: "/why-ppms/" },
+  { label: "Why PPMS", href: "/why-ppms" },
   { label: "Designed by a doctor", href: "/#doctor" },
   { label: "Features", href: "/#features" },
   { label: "Security", href: "/#security" },
@@ -286,10 +286,10 @@ export const footer = {
   designedBy: "Designed by Dr. Darshan Sai",
   company: "A product of Rapdfly Private Limited, Bengaluru",
   links: [
-    { label: "Why PPMS", href: "/why-ppms/" },
-    { label: "Privacy Policy", href: "/privacy/" },
-    { label: "Terms", href: "/terms/" },
-    { label: "Cookie Policy", href: "/cookies/" },
+    { label: "Why PPMS", href: "/why-ppms" },
+    { label: "Privacy Policy", href: "/legal/privacy" },
+    { label: "Terms", href: "/legal/terms" },
+    { label: "Cookie Policy", href: "/legal/cookies" },
   ],
   legal: "© 2026 Rapdfly Private Limited. All rights reserved.",
 };

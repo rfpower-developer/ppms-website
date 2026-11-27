@@ -154,7 +154,7 @@ export const privacy: LegalDoc = {
     },
     {
       heading: "Cookies",
-      blocks: ["This website doesn't set cookies. See our [Cookie policy](/cookies/) for details."],
+      blocks: ["This website doesn't set cookies. See our [Cookie policy](/legal/cookies) for details."],
     },
     {
       heading: "Changes to this policy",
@@ -238,7 +238,7 @@ export const terms: LegalDoc = {
     },
     {
       heading: "Privacy",
-      blocks: ["How we handle personal data collected through the website is described in our [Privacy policy](/privacy/) and [Cookie policy](/cookies/)."],
+      blocks: ["How we handle personal data collected through the website is described in our [Privacy policy](/legal/privacy) and [Cookie policy](/legal/cookies)."],
     },
     {
       heading: "Changes to these terms",

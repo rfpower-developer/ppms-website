@@ -138,7 +138,7 @@ export function DemoCta() {
               </button>
               <p className="text-xs leading-relaxed text-[var(--text-muted)]">
                 We use these details only to arrange your demo. Please don&apos;t include patient information. See our{" "}
-                <a href="/privacy/" className="text-[var(--accent-text)] underline underline-offset-4">privacy policy</a>.
+                <a href="/legal/privacy" className="text-[var(--accent-text)] underline underline-offset-4">privacy policy</a>.
               </p>
             </form>
           )}

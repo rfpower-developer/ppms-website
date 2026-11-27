@@ -15,7 +15,7 @@ export function JsonLd() {
         operatingSystem: "Web, Android, iOS",
         description: site.description,
         url: site.url,
-        image: `${site.url}/og-image.jpg`,
+        image: `${site.url}/assets/og-image.jpg`,
         creator: { "@id": `${site.url}/#doctor` },
         publisher: { "@id": `${site.url}/#org` },
         audience: { "@type": "MedicalAudience", audienceType: "Ophthalmologists and eye clinics" },

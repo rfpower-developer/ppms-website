@@ -41,5 +41,5 @@ await sharp("design/source-images/hero-eye.png")
   .resize(1200, 630, { fit: "cover", position: "right" })
   .composite([{ input: Buffer.from(og) }])
   .jpeg({ quality: 84, mozjpeg: true })
-  .toFile("public/og-image.jpg");
+  .toFile("public/assets/og-image.jpg");
 console.log("placeholders + og done");

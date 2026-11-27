@@ -1,0 +1,25 @@
+{
+  "rewrites": [
+    {
+      "source": "/site/_next/:path*",
+      "destination": "/_next/:path*"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/privacy/",
+      "destination": "/legal/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/terms/",
+      "destination": "/legal/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/cookies/",
+      "destination": "/legal/cookies/",
+      "permanent": true
+    }
+  ]
+}

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/sections/Daylight";
 import { Picture } from "@/components/Picture";
@@ -11,8 +10,8 @@ import { cta } from "@/content/site";
 export const metadata: Metadata = {
   title: why.title,
   description: why.description,
-  alternates: { canonical: "/why-ppms/" },
-  openGraph: { title: `${why.title} · PPMS`, description: why.description, url: "/why-ppms/" },
+  alternates: { canonical: "/why-ppms" },
+  openGraph: { title: `${why.title} · PPMS`, description: why.description, url: "/why-ppms" },
 };
 
 const graphics = { scorecard: Scorecard, swot: PracticeSwot };
@@ -169,8 +168,8 @@ export default function WhyPpms() {
               ))}
               <p className="mt-2 text-sm text-[#9dc4be]">{last.photo!.caption}</p>
               <div className="mt-10 flex flex-wrap gap-3">
-                <Link href="/#demo" className="btn btn-primary">{cta.primary}</Link>
-                <Link href="/" className="btn btn-secondary">See how it works</Link>
+                <a href="/#demo" className="btn btn-primary">{cta.primary}</a>
+                <a href="/" className="btn btn-secondary">See how it works</a>
               </div>
             </div>
           </div>

@@ -41,8 +41,8 @@ const square = await sharp(trimmed.data)
   .toBuffer();
 
 // Transparent mark used in the header (as a CSS mask) and in structured data.
-await sharp(square).resize(512, 512).png({ compressionLevel: 9 }).toFile("public/logo.png");
-await sharp(square).resize(160, 160).png({ compressionLevel: 9 }).toFile("public/logo-mark.png");
+await sharp(square).resize(512, 512).png({ compressionLevel: 9 }).toFile("public/assets/logo.png");
+await sharp(square).resize(160, 160).png({ compressionLevel: 9 }).toFile("public/assets/logo-mark.png");
 
 // Favicons: the mark on a paper-coloured rounded tile, so it reads on light and dark tabs.
 async function tile(size, pad = 0.08) {
@@ -54,13 +54,13 @@ async function tile(size, pad = 0.08) {
   );
   return sharp(bg).composite([{ input: mark, gravity: "center" }]).png({ compressionLevel: 9 }).toBuffer();
 }
-await writeFile("src/app/icon.png", await tile(512));
+await writeFile("public/assets/icon.png", await tile(512));
 // Apple touch icons are shown with their own rounded mask, so fill the square.
 const apple = await sharp(square).resize(150, 150).png().toBuffer();
 await sharp({ create: { width: 180, height: 180, channels: 4, background: "#f6f2ea" } })
   .composite([{ input: apple, gravity: "center" }])
   .png()
-  .toFile("src/app/apple-icon.png");
+  .toFile("public/assets/apple-icon.png");
 
 // favicon.ico with embedded PNGs (16, 32, 48).
 const sizes = [16, 32, 48];
@@ -80,5 +80,5 @@ sizes.forEach((s, i) => {
   header.writeUInt32LE(offset, e + 12);
   offset += pngs[i].length;
 });
-await writeFile("src/app/favicon.ico", Buffer.concat([header, ...pngs]));
+await writeFile("public/assets/favicon.ico", Buffer.concat([header, ...pngs]));
 console.log("logo built:", side, "px source square");

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { Block, LegalDoc } from "@/content/legal";
 import { legalDocs } from "@/content/legal";
 import { Header } from "./Header";
@@ -98,11 +97,11 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
             ))}
             <nav aria-label="Other policies" className="mt-16 flex flex-wrap gap-3 border-t border-[var(--line)] pt-8">
               {others.map((d) => (
-                <a key={d.slug} href={`/${d.slug}/`} className="btn btn-secondary">
+                <a key={d.slug} href={`/legal/${d.slug}`} className="btn btn-secondary">
                   {d.title}
                 </a>
               ))}
-              <Link href="/" className="btn btn-ghost">Back to PPMS</Link>
+              <a href="/" className="btn btn-ghost">Back to PPMS</a>
             </nav>
           </article>
         </div>

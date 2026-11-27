@@ -5,7 +5,7 @@ import { cookies } from "@/content/legal";
 export const metadata: Metadata = {
   title: cookies.title,
   description: cookies.description,
-  alternates: { canonical: "/cookies/" },
+  alternates: { canonical: "/legal/cookies" },
 };
 
 export default function Page() {
