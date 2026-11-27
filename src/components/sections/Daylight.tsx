@@ -1,4 +1,4 @@
-import { doctor, clarity, security, footer, contact } from "@/content/site";
+import { doctor, clarity, security, footer, contact, site } from "@/content/site";
 
 /** Content still in [brackets] is a placeholder and isn't rendered. */
 const isPlaceholder = (v: string) => v.trim().startsWith("[");
@@ -76,7 +76,14 @@ export function Footer() {
     <footer className="bg-[#06231f] px-[var(--page-gutter)] py-12 text-[#9dc4be]" data-theme="optical">
       <div className="mx-auto flex max-w-[var(--content-max)] flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div className="text-sm">
-          <p className="font-[family-name:var(--font-sora)] text-2xl font-semibold tracking-tight text-[#f0fdfa]">PPMS</p>
+          <p className="flex items-center gap-3 font-[family-name:var(--font-sora)] text-2xl font-semibold tracking-tight text-[#f0fdfa]">
+            <span
+              aria-hidden="true"
+              className="block h-12 w-12 shrink-0 bg-current"
+              style={{ mask: "url(/logo-mark.png) center / contain no-repeat", WebkitMask: "url(/logo-mark.png) center / contain no-repeat" }}
+            />
+            PPMS
+          </p>
           <p className="mt-2">{footer.title}</p>
           <p className="mt-1">{footer.designedBy}</p>
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
@@ -92,7 +99,11 @@ export function Footer() {
               </a>
             ))}
           </nav>
-          <p>{footer.company}</p>
+          <a href={site.companyUrl} className="group flex items-center gap-3 underline-offset-4 hover:text-[#f0fdfa]">
+            {/* eslint-disable-next-line @next/next/no-img-element -- tiny static logo, no optimisation needed */}
+            <img src="/rapdfly-logo.png" alt="" width={32} height={32} className="h-8 w-8 rounded-[4px]" />
+            <span className="group-hover:underline">{footer.company}</span>
+          </a>
           <p>{footer.legal}</p>
         </div>
       </div>
