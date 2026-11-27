@@ -67,6 +67,9 @@ export const nav = [
   { label: "FAQ", href: "/#faq" },
 ];
 
+/** Existing customers sign in to the PPMS app. */
+export const signIn = { label: "Sign in", href: "https://ppmsai.com/login" };
+
 export const hero = {
   eyebrow: "PPMS · Private Patient Management System for Ophthalmology",
   title: "See your practice clearly.",

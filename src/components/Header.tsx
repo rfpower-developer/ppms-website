@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { nav, hero } from "@/content/site";
+import { nav, hero, signIn } from "@/content/site";
 
 /** Fixed header that switches to dark text once the reader reaches the daylight sections. */
 /**
@@ -41,19 +41,22 @@ export function Header({ daylight = false, darkHero }: { daylight?: boolean; dar
           />
           PPMS
         </Link>
-        <nav aria-label="Main" className="ml-auto hidden items-center gap-6 text-sm md:flex">
+        <nav aria-label="Main" className="ml-auto hidden items-center gap-6 whitespace-nowrap text-sm lg:flex">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} className="opacity-85 underline-offset-4 hover:underline hover:opacity-100">
               {n.label}
             </Link>
           ))}
         </nav>
-        <Link href="/#demo" className="btn btn-primary ml-auto !min-h-9 !py-1.5 !px-3 !text-sm md:ml-0 md:!min-h-10 md:!px-4">
+        <a href={signIn.href} className="ml-auto grid min-h-11 place-items-center text-sm font-semibold underline-offset-4 hover:underline lg:ml-0 whitespace-nowrap">
+          {signIn.label}
+        </a>
+        <Link href="/#demo" className="btn btn-primary -ml-2 !min-h-9 !py-1.5 !px-3 !text-sm whitespace-nowrap lg:ml-0 md:!min-h-10 md:!px-4">
           {hero.primaryCta}
         </Link>
         <button
           type="button"
-          className="-mr-2 grid h-11 w-11 place-items-center md:hidden"
+          className="-mr-2 grid h-11 w-11 place-items-center lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
@@ -66,7 +69,7 @@ export function Header({ daylight = false, darkHero }: { daylight?: boolean; dar
         </button>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Main" className="border-t border-current/10 px-[var(--page-gutter)] pb-4 md:hidden">
+        <nav id="mobile-nav" aria-label="Main" className="border-t border-current/10 px-[var(--page-gutter)] pb-4 lg:hidden">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block py-3 text-base">
               {n.label}
