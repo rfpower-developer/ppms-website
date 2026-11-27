@@ -38,7 +38,6 @@ const grievance: Section = {
       list: [
         `${COMPANY}`,
         `Email: [${EMAIL}](mailto:${EMAIL})`,
-        // TODO: confirm the grievance phone number. The app's policy lists +91 73733 51087; the website uses the support number below.
         `Phone: ${contact.phone}`,
         "Bengaluru, Karnataka, India", // TODO: add the registered office address if it should be published.
       ],

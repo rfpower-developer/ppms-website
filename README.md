@@ -34,7 +34,7 @@ Everything editable lives in **`src/content/site.ts`**. Search the repo for `TOD
 |---|---|
 | **Doctor photo** | **`public/assets/doctor.jpg`** (4:5 portrait) is Dr. Darshan Sai's photo, cropped from `design/source-images/doctor-original.jpg` (760×760). To update it, replace that file with a 4:5 photo, ideally at least 1200×1500 px, and keep the name. Also update `public/assets/doctor-thumb.jpg` (square, 128×128; used in the hero badge). |
 | Doctor qualification, clinic, city, quote, story | `doctor` in `src/content/site.ts`. The quote is a **draft**; get the doctor's approval before publishing. |
-| Contact details and WhatsApp | `contact` in `src/content/site.ts` (support@ppmsai.com, +91 99450 99087) |
+| Contact details and WhatsApp | `contact` in `src/content/site.ts` (support@ppmsai.com, +91 73733 51087) |
 | Demo form endpoint | `contact.formEndpoint` (e.g. Formspree, Basin or your own API). If empty, the form opens the visitor's email app with the details filled in. |
 | Security claims | `security` in `src/content/site.ts`. Taken from the PPMS pitch deck; confirm each with the dev team. |
 | Demo length and response time | `cta` in `src/content/site.ts` |

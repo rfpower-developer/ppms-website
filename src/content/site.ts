@@ -49,10 +49,10 @@ export const doctor = {
 
 export const contact = {
   email: "support@ppmsai.com",
-  phone: "+91 99450 99087",
-  phoneLink: "tel:+919945099087",
-  whatsapp: "+91 99450 99087",
-  whatsappLink: "https://wa.me/919945099087",
+  phone: "+91 73733 51087",
+  phoneLink: "tel:+917373351087",
+  whatsapp: "+91 73733 51087",
+  whatsappLink: "https://wa.me/917373351087",
   // TODO: connect a form service (e.g. Formspree, Basin or your own API). While empty, the form opens the
   // visitor's email app addressed to support@ppmsai.com with their details filled in.
   formEndpoint: "",
