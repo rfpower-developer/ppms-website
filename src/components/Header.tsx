@@ -32,7 +32,13 @@ export function Header({ daylight = false, darkHero }: { daylight?: boolean; dar
   return (
     <header className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-colors duration-[var(--dur-standard)] ${tone}`} data-theme={light ? "daylight" : "optical"}>
       <div className="mx-auto flex h-16 max-w-[var(--content-max)] items-center gap-6 px-[var(--page-gutter)]">
-        <Link href="/#top" className="font-[family-name:var(--font-sora)] text-lg font-semibold tracking-tight" aria-label="PPMS, back to top">
+        <Link href="/#top" className="flex items-center gap-2 font-[family-name:var(--font-sora)] text-lg font-semibold tracking-tight" aria-label="PPMS, back to top">
+          {/* Hand-inked mark used as a mask so it takes the header's colour: ink teal on light, pale on dark. */}
+          <span
+            aria-hidden="true"
+            className={`block h-9 w-9 shrink-0 transition-colors duration-[var(--dur-standard)] ${light ? "bg-[#0c3f4a]" : "bg-current"}`}
+            style={{ mask: "url(/logo-mark.png) center / contain no-repeat", WebkitMask: "url(/logo-mark.png) center / contain no-repeat" }}
+          />
           PPMS
         </Link>
         <nav aria-label="Main" className="ml-auto hidden items-center gap-6 text-sm md:flex">
