@@ -7,7 +7,8 @@
  * governing law and courts).
  *
  * Facts these pages rely on. Update the text if any of them change:
- *  - The site sets no cookies and uses no analytics, advertising or tracking scripts.
+ *  - Google Analytics 4 (measurement ID in src/lib/analytics.ts) loads only after a visitor accepts the cookie banner.
+ *    Until then the site sets no cookies and sends nothing to Google. There are no advertising or retargeting tags.
  *  - Fonts are self-hosted (next/font), so no requests go to Google Fonts at runtime.
  *  - The demo form either opens the visitor's email app (formEndpoint empty) or posts to a form service.
  *
@@ -25,6 +26,7 @@ export type Section = { heading: string; blocks: Block[] };
 export type LegalDoc = { slug: string; title: string; description: string; updated: string; intro: Block[]; sections: Section[] };
 
 const UPDATED = "16 November 2026";
+const ANALYTICS_UPDATED = "15 December 2026";
 const COMPANY = "RAPDFLY PRIVATE LIMITED";
 const APP_PRIVACY = "https://ppmsai.com/privacy";
 const APP_TERMS = "https://ppmsai.com/terms";
@@ -50,7 +52,7 @@ export const privacy: LegalDoc = {
   slug: "privacy",
   title: "Privacy policy",
   description: "How the PPMS website collects, uses and protects your personal data.",
-  updated: UPDATED,
+  updated: ANALYTICS_UPDATED,
   intro: [
     `This website is operated by ${COMPANY} ("Rapdfly", "we", "us"), the company behind PPMS, the Private Patient Management System for ophthalmology. This policy explains what personal data this website collects, why, and what rights you have.`,
     `This policy covers the PPMS website only. The PPMS application at ppmsai.com, including any patient records managed in it, is covered by its own [Privacy Policy](${APP_PRIVACY}).`,
@@ -62,7 +64,8 @@ export const privacy: LegalDoc = {
         {
           list: [
             "We collect personal data only when you choose to contact us or request a demo.",
-            "We don't use cookies, analytics, advertising or tracking on this website.",
+            "We use Google Analytics to count visits, but only if you accept analytics cookies. If you decline, nothing is sent to Google.",
+            "We don't use advertising or retargeting on this website.",
             "We don't sell or rent your personal data, and we don't use it for advertising.",
             "This website never asks for patient information. Please don't send any through the demo form, email or WhatsApp.",
           ],
@@ -75,6 +78,7 @@ export const privacy: LegalDoc = {
         "When you request a demo or contact us, we collect what you give us:",
         { list: ["Your name", "Your clinic or hospital", "Your phone or WhatsApp number and/or email address", "Anything you write in the message field"] },
         "When you visit the website, our hosting provider automatically records standard technical information in server logs, such as your IP address, browser type, the pages requested and the time of the request. These logs are used only to keep the website secure and working, and are kept for a limited period.",
+        "If you accept analytics cookies, Google Analytics also collects information about how you use the website: the pages you view, how long you stay, the links you click, your approximate location (city level), your device and browser type, and how you reached the website. We ask Google to shorten your IP address, and we don't send your name, email, phone number or anything you type into the demo form to Google Analytics.",
         "We don't collect sensitive personal data, health information, payment details or government identifiers through this website.",
       ],
     },
@@ -85,6 +89,7 @@ export const privacy: LegalDoc = {
           list: [
             "To respond to your demo request or enquiry and arrange a walkthrough of PPMS",
             "To follow up about PPMS after your demo, which you can ask us to stop at any time",
+            "To understand how the website is used and improve it, using analytics, only if you accept analytics cookies",
             "To keep the website secure, prevent abuse and fix problems",
             "To meet legal obligations",
           ],
@@ -95,7 +100,7 @@ export const privacy: LegalDoc = {
     {
       heading: "Legal basis",
       blocks: [
-        "We process the details you submit on the basis of your consent, which you give by sending us a demo request or contacting us. You can withdraw it at any time by emailing us, and we'll stop processing your data within 7 business days unless the law requires us to keep it. We process server logs for legitimate uses permitted by law, including security and the operation of the website.",
+        "We process the details you submit on the basis of your consent, which you give by sending us a demo request or contacting us. You can withdraw it at any time by emailing us, and we'll stop processing your data within 7 business days unless the law requires us to keep it. We use analytics only with your consent, which you give by accepting analytics cookies in the cookie banner. You can withdraw it at any time through Cookie settings in the website footer. We process server logs for legitimate uses permitted by law, including security and the operation of the website.",
       ],
     },
     {
@@ -107,7 +112,7 @@ export const privacy: LegalDoc = {
     {
       heading: "Sharing your data",
       blocks: [
-        "We share personal data only with service providers that help us run the website and respond to you. These are our website hosting provider, our email provider and, if used, a form-processing service. They act as data processors on our instructions and may not use your data for their own purposes.",
+        "We share personal data only with service providers that help us run the website and respond to you. These are our website hosting provider, our email provider, Google (Google Analytics, only if you accept analytics cookies) and, if used, a form-processing service. They act as data processors on our instructions and may not use your data for their own purposes.",
         "We may also disclose data where the law requires it, or to protect the rights, safety and security of our users, the public or Rapdfly. We don't share your data with advertisers, data brokers, pharmaceutical companies or insurers.",
       ],
     },
@@ -145,7 +150,7 @@ export const privacy: LegalDoc = {
       heading: "Data location",
       blocks: [
         // TODO: confirm the hosting region of the marketing website.
-        "This website is a static site served through a hosting provider, which may deliver pages from servers close to you. Enquiries you send us are handled by our team in India. Patient data in the PPMS application is stored in India, as described in the application's Privacy Policy.",
+        "If you accept analytics cookies, Google Analytics data is processed by Google, which may store it on servers outside India. This website is a static site served through a hosting provider, which may deliver pages from servers close to you. Enquiries you send us are handled by our team in India. Patient data in the PPMS application is stored in India, as described in the application's Privacy Policy.",
       ],
     },
     {
@@ -154,7 +159,7 @@ export const privacy: LegalDoc = {
     },
     {
       heading: "Cookies",
-      blocks: ["This website doesn't set cookies. See our [Cookie policy](/legal/cookies) for details."],
+      blocks: ["This website sets analytics cookies only if you accept them. See our [Cookie policy](/legal/cookies) for details."],
     },
     {
       heading: "Changes to this policy",
@@ -264,10 +269,10 @@ export const terms: LegalDoc = {
 export const cookies: LegalDoc = {
   slug: "cookies",
   title: "Cookie policy",
-  description: "The PPMS website doesn't use cookies or tracking. Here's what that means.",
-  updated: UPDATED,
+  description: "The PPMS website uses Google Analytics cookies only if you accept them. Here's what that means and how to change your choice.",
+  updated: ANALYTICS_UPDATED,
   intro: [
-    `This policy explains how the PPMS website, operated by ${COMPANY}, uses cookies and similar technologies. The short version: it doesn't.`,
+    `This policy explains how the PPMS website, operated by ${COMPANY}, uses cookies and similar technologies. The short version: we use Google Analytics cookies only if you accept them, and nothing else.`,
   ],
   sections: [
     {
@@ -279,22 +284,29 @@ export const cookies: LegalDoc = {
     {
       heading: "Cookies on this website",
       blocks: [
-        "This website doesn't set any cookies, and it doesn't use local storage, tracking pixels, fingerprinting or similar technologies to identify you.",
+        "When you first visit, we show a banner asking whether you accept analytics cookies. They stay off unless you accept. Until you choose, and if you decline, this website sets no cookies and sends nothing to Google.",
+        "If you accept, we load Google Analytics 4, provided by Google. It sets the following cookies on your device:",
         {
           list: [
-            "No analytics or measurement tools",
+            "_ga: tells visits from different people apart using a random identifier (up to 2 years)",
+            "_ga_ followed by an identifier: keeps track of your current visit (up to 2 years)",
+          ],
+        },
+        "Through Google Analytics we see which pages are viewed, how long visitors stay, which links and buttons are clicked (such as Book a demo and Sign in), the approximate location of visitors (city level), device and browser type, and how visitors reached the website. We ask Google to shorten IP addresses. We don't send your name, email address, phone number or anything you type into forms to Google Analytics, and we don't use it for advertising.",
+        "We also save your choice (accepted or declined) in your browser's local storage, under the name ppms_site_consent, so we don't ask you again on each visit.",
+        {
+          list: [
             "No advertising or retargeting tags",
             "No social media widgets that track you",
             "Fonts and images are served from our own website, so loading a page doesn't send your data to font or image providers",
           ],
         },
-        "Because we don't use optional cookies, we don't show a cookie consent banner. There is nothing to accept or decline.",
       ],
     },
     {
-      heading: "If this changes",
+      heading: "Changing your choice",
       blocks: [
-        "If we ever add analytics or other optional cookies, we will update this policy before doing so and ask for your consent first. Optional cookies would stay off unless you turn them on, and you could change your choice at any time.",
+        "You can change your mind at any time. Select \"Cookie settings\" in the footer of any page and choose Accept or Decline. If you decline after accepting, we stop Google Analytics and remove its cookies from this website. Your choice applies to this browser only.",
       ],
     },
     {
@@ -307,7 +319,7 @@ export const cookies: LegalDoc = {
     {
       heading: "Managing cookies in your browser",
       blocks: [
-        "Most browsers let you view, block and delete cookies in their settings. Blocking cookies won't affect this website, because it doesn't use them.",
+        "Most browsers let you view, block and delete cookies in their settings. Blocking cookies won't stop this website from working. If you block the analytics cookies, we simply won't count your visit.",
       ],
     },
     {
