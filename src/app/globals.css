@@ -1,26 +1,305 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ------------------------------------------------------------------
+   PPMS design tokens: see design/design-system.md
+   Daylight is the default theme; [data-theme="optical"] is the dark
+   chamber used for the eye journey.
+------------------------------------------------------------------- */
+:root,
+[data-theme="daylight"] {
+  color-scheme: light;
+  /* Matches the PPMS app (ppmsai.com): --rf-* / --color-primary-* tokens */
+  --bg: #f8fafc;
+  --surface: #f0fdfa;
+  --surface-raised: #ffffff;
+  --text: #111827;
+  --heading: #042f2e;
+  --text-muted: #64748b;
+  --accent: #0d9488;
+  --accent-text: #0f766e;
+  --accent-hover: #115e59;
+  --accent-pressed: #134e4a;
+  --beam: #ccfbf1;
+  --beam-glow: #99f6e4;
+  --line: #e2e8f0;
+  --focus-ring: #0f766e;
+  --on-accent: #ffffff;
+
+  --shadow-sm: 0 1px 2px #14242b0a, 0 2px 8px #14242b0f;
+  --shadow-md: 0 4px 12px #14242b14, 0 1px 3px #14242b0f;
+  --shadow-lg: 0 12px 32px #14242b24, 0 2px 6px #14242b14;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-highlight: rgba(255, 255, 255, 0.65);
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --page-gutter: clamp(1.25rem, 4vw, 5rem);
+  --section-gap: clamp(3.5rem, 7vw, 7rem);
+  --content-max: 1280px;
+
+  --dur-fast: 180ms;
+  --dur-standard: 280ms;
+  --dur-reveal: 550ms;
+  --dur-focus: 900ms;
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-optical: cubic-bezier(0.65, 0, 0.25, 1);
+  --ease-focus: cubic-bezier(0.33, 0, 0.2, 1);
+
+  /* 0 = fully blurred, 1 = perfectly sharp. Written by the scroll engine. Starts at 0 so the first
+     paint already matches the blurred hero (no repaint, no late LCP); <noscript> in layout.tsx sets 1. */
+  --clarity: 0;
+}
+
+[data-theme="optical"] {
+  color-scheme: dark;
+  /* The PPMS app sidebar: linear-gradient(172deg, #0c403c, #0a3532 42%, #06231f) with #9dc4be text */
+  --bg: #06231f;
+  --surface: #0a3532;
+  --surface-raised: #0c403c;
+  --text: #f0fdfa;
+  --heading: #f0fdfa;
+  --text-muted: #9dc4be;
+  --accent: #2dd4bf;
+  --accent-text: #5eead4;
+  --accent-hover: #99f6e4;
+  --beam: #5eead4;
+  --beam-glow: #14b8a6;
+  --line: #1f5550;
+  --focus-ring: #5eead4;
+  --on-accent: #042f2e;
+  --shadow-md: 0 16px 48px rgba(0, 0, 0, 0.28);
+  --glass-bg: rgba(6, 35, 31, 0.8);
+  --glass-border: rgba(94, 234, 212, 0.18);
+  --glass-highlight: rgba(240, 253, 250, 0.1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--surface-raised);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-bronze: var(--accent);
+  --color-bronze-text: var(--accent-text);
+  --color-beam: var(--beam);
+  --color-line: var(--line);
+  --color-chamber: #06231f;
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 clamp(1rem, 1.1vw, 1.125rem) / 1.65 var(--font-sans);
+  font-family: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
+
+/* Lenis */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------------- Typography ---------------- */
+.type-display, .type-h1, .type-h2 { color: var(--heading); }
+.type-display {
+  font: 600 clamp(3rem, 6.5vw, 7rem) / 1.04 var(--font-sora), sans-serif;
+  letter-spacing: -0.055em;
+}
+.type-h1 {
+  font: 600 clamp(2.5rem, 5vw, 5rem) / 1.08 var(--font-sora), sans-serif;
+  letter-spacing: -0.045em;
+}
+.type-h2 {
+  font: 600 clamp(2rem, 3.5vw, 3.5rem) / 1.12 var(--font-sora), sans-serif;
+  letter-spacing: -0.035em;
+}
+.type-h3 {
+  font: 600 clamp(1.25rem, 2vw, 1.75rem) / 1.25 var(--font-plex), sans-serif;
+  letter-spacing: -0.02em;
+}
+.type-lead {
+  font: 400 clamp(1.125rem, 1.45vw, 1.375rem) / 1.55 var(--font-plex), sans-serif;
+  letter-spacing: -0.01em;
+}
+.type-small {
+  font: 400 clamp(0.875rem, 0.95vw, 1rem) / 1.5 var(--font-plex), sans-serif;
+}
+.type-label {
+  font: 600 clamp(0.75rem, 0.85vw, 0.875rem) / 1.4 var(--font-plex), sans-serif;
+  letter-spacing: 0.04em;
+}
+
+/* ---------------- Buttons ---------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font: 600 0.9375rem/1.4 var(--font-plex), sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard);
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--accent-text); color: #fff; }
+.btn-primary:active { background: var(--accent-pressed); }
+.btn-primary:hover { background: var(--accent-hover); }
+[data-theme="optical"] .btn-primary { background: var(--accent); color: var(--on-accent); }
+[data-theme="optical"] .btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary {
+  background: var(--surface);
+  color: var(--accent-text);
+  border-color: var(--accent-text);
+}
+.btn-secondary:hover { background: var(--surface-raised); box-shadow: var(--shadow-sm); }
+[data-theme="optical"] .btn-secondary { background: transparent; color: var(--text); border-color: var(--beam); }
+.btn-ghost { background: transparent; color: var(--accent-text); }
+.btn-ghost:hover { background: rgba(15, 118, 110, 0.1); }
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ---------------- Surfaces ---------------- */
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+  backdrop-filter: blur(18px) saturate(115%);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-md);
+}
+.card {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Fine film grain over photographic sections */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: fixed; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--surface-raised); color: var(--text);
+  padding: 0.75rem 1rem; border-radius: var(--radius-sm);
+  transition: top var(--dur-fast) var(--ease-standard);
+}
+.skip-link:focus { top: 1rem; }
+
+/* Reveal-on-enter (used sparingly; driven by IntersectionObserver) */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-reveal) var(--ease-enter), transform var(--dur-reveal) var(--ease-enter); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transform: none; transition: opacity 400ms linear; }
+  .btn, .btn:active { transition: none; transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------------- Vision clarity hooks ---------------- */
+/* Headings in the blur carry a light, always-readable softness that clears as --clarity → 1. */
+.clarity-text { filter: blur(calc((1 - var(--clarity)) * 0.5px)); opacity: calc(.86 + var(--clarity) * .14); }
+/* The EMR panel in the lens chapter snaps into focus with the accommodation. */
+.focus-snap { filter: blur(calc((1 - var(--clarity)) * 7px)) saturate(calc(.5 + var(--clarity) * .5)); }
+
+/* Optic-nerve signal: travelling dashes (a neural signal, not light). */
+.nerve-signal { animation: nerve 1.6s linear infinite; }
+@keyframes nerve { to { stroke-dashoffset: -400; } }
+
+/* Feature screen swap */
+.screen-swap { animation: screen-in var(--dur-standard) var(--ease-enter); }
+@keyframes screen-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* FAQ: animate open height where supported */
+.faq::details-content { block-size: 0; overflow: hidden; transition: block-size var(--dur-standard) var(--ease-standard), content-visibility var(--dur-standard) allow-discrete; }
+.faq[open]::details-content { block-size: auto; }
+@supports (interpolate-size: allow-keywords) { :root { interpolate-size: allow-keywords; } }
+.faq summary::-webkit-details-marker { display: none; }
+
+/* Hero scroll cue: the focus mark travels from ∞ toward focus */
+.focus-scale > span:first-child { animation: focus-cue 2.4s var(--ease-optical) infinite; }
+@keyframes focus-cue { 0%, 15% { transform: translateX(0); } 70%, 100% { transform: translateX(6.9rem); opacity: .2; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .clarity-text, .focus-snap { filter: none; }
+  .nerve-signal, .focus-scale > span:first-child, .screen-swap { animation: none; }
+  .faq::details-content { transition: none; }
+}
+
+/* Eye labels flip to the left near the right edge */
+[data-flip="1"] .label-card { left: auto; right: 2.75rem; }
+[data-flip="1"] .label-line { transform: rotate(-145deg); }
+@media (max-width: 767px) { [data-flip="1"] .label-card { right: 1.5rem; } }
+
+/* Chapter progress labels in the eye stage */
+.chapter-nav li[data-active="1"] { background: rgba(45, 212, 191, 0.16); color: #99f6e4; font-weight: 600; }
+.chapter-nav li[data-active="past"] { color: #d1ece7; }
+
+/* Lens moment line: appears only once the image has snapped into focus */
+.moment-line { opacity: clamp(0, calc((var(--clarity) - 0.92) * 12.5), 1); transform: translateY(calc((1 - var(--clarity)) * 40px)); }
+
+/* Screen-reader note shown only when motion is reduced */
+.reduced-motion-note { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reduced-motion-note { display: block; }
+  .moment-line { opacity: 1; transform: none; }
+}
+
+/* Why PPMS graphics: draw once when revealed */
+.reveal .draw-path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.reveal.is-visible .draw-path { animation: draw 1.6s var(--ease-optical) 0.2s forwards; }
+.reveal .draw-line { opacity: 0; }
+.reveal.is-visible .draw-line { animation: fade-in 0.8s var(--ease-enter) 0.3s forwards; }
+.reveal .fill-bar { transform: scaleX(0); transform-origin: left; }
+.reveal.is-visible .fill-bar { animation: fill 1s var(--ease-enter) 0.4s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fade-in { to { opacity: 1; } }
+@keyframes fill { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .reveal .draw-path { stroke-dashoffset: 0; animation: none; }
+  .reveal .draw-line { opacity: 1; animation: none; }
+  .reveal .fill-bar { transform: none; animation: none; }
+}
+
+@media (max-width: 767px) { .svg-label { display: none; } }
+
+

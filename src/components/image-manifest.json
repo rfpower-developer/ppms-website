@@ -1,0 +1,141 @@
+{
+  "anterior": {
+    "widths": [
+      768,
+      1280,
+      1672
+    ],
+    "fallback": "anterior-1280.jpg",
+    "w": 1672,
+    "h": 941
+  },
+  "atmosphere": {
+    "widths": [
+      768,
+      1280
+    ],
+    "fallback": "atmosphere-768.jpg",
+    "w": 1672,
+    "h": 941
+  },
+  "clinic": {
+    "widths": [
+      480,
+      768,
+      1280,
+      1672
+    ],
+    "fallback": "clinic-1280.jpg",
+    "w": 1672,
+    "h": 941
+  },
+  "device": {
+    "widths": [
+      768,
+      1280,
+      1672
+    ],
+    "fallback": "device-1280.jpg",
+    "w": 1672,
+    "h": 941
+  },
+  "eye-section": {
+    "widths": [
+      768,
+      1280,
+      1536
+    ],
+    "fallback": "eye-section-1280.jpg",
+    "w": 1536,
+    "h": 1024
+  },
+  "fundus": {
+    "widths": [
+      480,
+      960
+    ],
+    "fallback": "fundus-480.jpg",
+    "w": 1448,
+    "h": 1086
+  },
+  "hero-eye": {
+    "widths": [
+      768,
+      1280,
+      1672
+    ],
+    "fallback": "hero-eye-1280.jpg",
+    "w": 1672,
+    "h": 941
+  },
+  "why-bridge": {
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "fallback": "why-bridge-1024.jpg",
+    "w": 1672,
+    "h": 941
+  },
+  "why-centre": {
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "fallback": "why-centre-1024.jpg",
+    "w": 1672,
+    "h": 941
+  },
+  "why-console": {
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "fallback": "why-console-1024.jpg",
+    "w": 1671,
+    "h": 941
+  },
+  "why-consult": {
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "fallback": "why-consult-1024.jpg",
+    "w": 1672,
+    "h": 941
+  },
+  "why-listen": {
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "fallback": "why-listen-1024.jpg",
+    "w": 1671,
+    "h": 941
+  },
+  "why-servers": {
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "fallback": "why-servers-1024.jpg",
+    "w": 1672,
+    "h": 941
+  },
+  "why-traffic": {
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "fallback": "why-traffic-1024.jpg",
+    "w": 1672,
+    "h": 941
+  }
+}
