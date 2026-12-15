@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { cta, contact, faq } from "@/content/site";
+import { trackEvent } from "@/lib/analytics";
 
 type State = "idle" | "sending" | "sent" | "error";
 
@@ -30,6 +31,7 @@ export function DemoCta() {
     if (!contact.formEndpoint) {
       const body = encodeURIComponent(Array.from(data.entries()).map(([k, v]) => `${k}: ${v}`).join("\n"));
       window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent("PPMS demo request")}&body=${body}`;
+      trackEvent("website_demo_submitted", { page: "/" });
       setState("sent");
       return;
     }
@@ -37,7 +39,10 @@ export function DemoCta() {
     try {
       const res = await fetch(contact.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
       setState(res.ok ? "sent" : "error");
-      if (res.ok) form.reset();
+      if (res.ok) {
+        trackEvent("website_demo_submitted", { page: "/" });
+        form.reset();
+      }
     } catch {
       setState("error");
     }

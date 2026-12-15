@@ -14,6 +14,8 @@ export function JsonLd() {
         applicationSubCategory: "Ophthalmology practice management",
         operatingSystem: "Web, Android, iOS",
         description: site.description,
+        inLanguage: "en-IN",
+        areaServed: { "@type": "Country", name: "India" },
         url: site.url,
         image: `${site.url}/assets/og-image.jpg`,
         creator: { "@id": `${site.url}/#doctor` },
@@ -47,6 +49,14 @@ export function JsonLd() {
         name: site.company,
         url: site.companyUrl,
         address: { "@type": "PostalAddress", addressLocality: site.companyCity, addressCountry: "IN" },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${site.url}/#website`,
+        url: site.url,
+        name: "PPMS",
+        inLanguage: "en-IN",
+        publisher: { "@id": `${site.url}/#org` },
       },
       {
         "@type": "FAQPage",

@@ -1,4 +1,5 @@
 import { doctor, clarity, security, footer, contact, site } from "@/content/site";
+import { CookieSettingsButton } from "@/components/Analytics";
 
 /** Content still in [brackets] is a placeholder and isn't rendered. */
 const isPlaceholder = (v: string) => v.trim().startsWith("[");
@@ -98,6 +99,7 @@ export function Footer() {
                 {l.label}
               </a>
             ))}
+            <CookieSettingsButton />
           </nav>
           <a href={site.companyUrl} className="group flex items-center gap-3 underline-offset-4 hover:text-[#f0fdfa]">
             {/* eslint-disable-next-line @next/next/no-img-element -- tiny static logo, no optimisation needed */}
